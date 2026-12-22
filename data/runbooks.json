@@ -1,0 +1,182 @@
+{
+ "payments": {
+  "title": "Card and bank payments failing",
+  "checks": [
+   {
+    "check": "check_gateway_status",
+    "desc": "Confirm the payment gateway reports no incident for the customer's region on the status page.",
+    "fix": "Wait for the gateway incident to clear and retry the failed charges from Payments > Failed."
+   },
+   {
+    "check": "check_card_decline_codes",
+    "desc": "Read the decline codes on the last 20 failed charges. Codes 05 and 51 come from the issuing bank, not Ledgerly.",
+    "fix": "Ask the payer to contact their bank or use another card; nothing to change in Ledgerly."
+   },
+   {
+    "check": "check_3ds_config",
+    "desc": "Check Payments > Settings > Strong Customer Authentication. EEA and UK cards need 3-D Secure 2 challenges enabled.",
+    "fix": "Turn on 3-D Secure 2 challenges for EEA and UK cards, then resend the payment link."
+   },
+   {
+    "check": "check_currency_settings",
+    "desc": "Check the invoice currency is enabled on the merchant account.",
+    "fix": "Enable the currency in Payments > Currencies, or reissue the invoice in a supported currency."
+   },
+   {
+    "check": "check_webhook_delivery",
+    "desc": "Check that payment_intent webhooks reach Ledgerly (Developers > Webhooks > Deliveries).",
+    "fix": "Re-enable the gateway webhook and replay the failed deliveries."
+   }
+  ]
+ },
+ "email": {
+  "title": "Invoice emails not received",
+  "checks": [
+   {
+    "check": "check_email_bounce_list",
+    "desc": "Look up the recipient on Email > Suppressions. A hard bounce suppresses all later mail.",
+    "fix": "Remove the address from suppressions after the customer confirms it is valid, then resend."
+   },
+   {
+    "check": "check_spam_reputation",
+    "desc": "Check the sending domain's reputation score in Email > Deliverability.",
+    "fix": "Pause bulk sends for 24 hours and warm the domain up again."
+   },
+   {
+    "check": "check_sender_domain_dns",
+    "desc": "Verify SPF and DKIM for the custom sending domain in Settings > Email domain. A DNS provider change often drops the DKIM CNAME.",
+    "fix": "Re-add the two DKIM CNAME records shown in Settings > Email domain at the new DNS provider, wait for verification, then resend."
+   },
+   {
+    "check": "check_email_template_errors",
+    "desc": "Preview the invoice email template for broken merge tags.",
+    "fix": "Fix the merge tags and send a test email."
+   },
+   {
+    "check": "check_rate_limits",
+    "desc": "Check Email > Activity for throttling at the recipient's provider.",
+    "fix": "Spread the send over a few hours."
+   }
+  ]
+ },
+ "accounting": {
+  "title": "Accounting sync to Xero or QuickBooks failing",
+  "checks": [
+   {
+    "check": "check_integration_status",
+    "desc": "Check Integrations > Accounting shows Connected and the last sync time.",
+    "fix": "Reconnect the integration from Integrations > Accounting."
+   },
+   {
+    "check": "check_oauth_token_expiry",
+    "desc": "Check the accounting connection's refresh token. Xero refresh tokens expire after 60 days without a sync.",
+    "fix": "Ask an admin to reauthorise Xero from Integrations > Accounting > Reconnect; queued invoices sync automatically after."
+   },
+   {
+    "check": "check_chart_of_accounts_mapping",
+    "desc": "Check every Ledgerly income category maps to an account code in the ledger.",
+    "fix": "Map the missing income categories in Integrations > Accounting > Mapping."
+   },
+   {
+    "check": "check_tax_code_mapping",
+    "desc": "Check every tax rate used on recent invoices maps to a ledger tax code. New rates are not mapped automatically.",
+    "fix": "Map the new tax rate to the matching ledger tax code in Integrations > Accounting > Tax mapping, then retry the failed syncs."
+   },
+   {
+    "check": "check_sync_queue_backlog",
+    "desc": "Check the sync queue depth in Integrations > Accounting > Queue.",
+    "fix": "Let the backlog drain, or contact engineering if it grows for more than an hour."
+   }
+  ]
+ },
+ "login": {
+  "title": "Users cannot log in",
+  "checks": [
+   {
+    "check": "check_account_locked",
+    "desc": "Check whether the user is locked after 5 failed attempts.",
+    "fix": "Unlock the user from Team > Members."
+   },
+   {
+    "check": "check_password_reset_tokens",
+    "desc": "Check whether reset links expired (they last 30 minutes).",
+    "fix": "Send a new reset link."
+   },
+   {
+    "check": "check_sso_idp_certificate",
+    "desc": "Compare the SAML signing certificate fingerprint stored in Settings > SSO with the one the identity provider now sends. Okta and Entra rotate certificates yearly.",
+    "fix": "Upload the identity provider's new signing certificate in Settings > SSO and ask users to sign in again."
+   },
+   {
+    "check": "check_2fa_device_drift",
+    "desc": "Check for TOTP time drift on the user's authenticator.",
+    "fix": "Ask the user to resync their authenticator app's time."
+   },
+   {
+    "check": "check_session_cookie_domain",
+    "desc": "Check the custom domain's session cookie setting.",
+    "fix": "Reset the cookie domain to the workspace's custom domain."
+   }
+  ]
+ },
+ "pdf": {
+  "title": "Invoice PDF export or preview broken",
+  "checks": [
+   {
+    "check": "check_template_syntax",
+    "desc": "Open the custom template in the editor and run Validate.",
+    "fix": "Fix the template errors the validator lists."
+   },
+   {
+    "check": "check_font_assets",
+    "desc": "Check the fonts the template references are uploaded.",
+    "fix": "Upload the missing font files in Templates > Fonts."
+   },
+   {
+    "check": "check_logo_size",
+    "desc": "Check the brand logo's file size in Settings > Branding. Logos over 2 MB time out the PDF renderer.",
+    "fix": "Replace the logo with a version under 2 MB (PNG or SVG), then regenerate the PDFs."
+   },
+   {
+    "check": "check_render_queue",
+    "desc": "Check the PDF render queue for a backlog.",
+    "fix": "Wait for the queue to drain; regenerate after."
+   },
+   {
+    "check": "check_locale_number_format",
+    "desc": "Check the workspace locale's number format.",
+    "fix": "Set the correct locale in Settings > Region."
+   }
+  ]
+ },
+ "webhooks": {
+  "title": "API calls or webhooks failing",
+  "checks": [
+   {
+    "check": "check_api_key_scope",
+    "desc": "Check the API key's scopes match the endpoint being called.",
+    "fix": "Create a key with the needed scope."
+   },
+   {
+    "check": "check_rate_limit_429",
+    "desc": "Check for HTTP 429 responses in Developers > Logs.",
+    "fix": "Add retries with backoff; limits are 100 requests per minute."
+   },
+   {
+    "check": "check_webhook_endpoint_tls",
+    "desc": "Check the customer's endpoint presents a valid TLS certificate.",
+    "fix": "Ask the customer to renew their endpoint's certificate."
+   },
+   {
+    "check": "check_webhook_signature_secret",
+    "desc": "Check when the webhook signing secret was last rolled in Developers > Webhooks. Receivers still verifying with the old secret reject every event.",
+    "fix": "Ask the customer to update their receiver to the current signing secret, then replay the rejected events."
+   },
+   {
+    "check": "check_payload_version",
+    "desc": "Check the webhook payload version against the receiver's parser.",
+    "fix": "Pin the webhook to the version the receiver expects."
+   }
+  ]
+ }
+}

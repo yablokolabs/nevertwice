@@ -1,0 +1,4592 @@
+[
+ {
+  "ticket": "T01",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "A client in Ireland tried three different cards on our invoice and all were declined.",
+    "tokens": 22
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 2 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_gateway_status",
+    "tokens": 58
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_gateway_status -> not it",
+    "tokens": 20,
+    "check": "check_gateway_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_card_decline_codes",
+    "tokens": 63
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_card_decline_codes -> not it",
+    "tokens": 20,
+    "check": "check_card_decline_codes",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_3ds_config",
+    "tokens": 61
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_3ds_config -> confirmed",
+    "tokens": 20,
+    "check": "check_3ds_config",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Turn on 3-D Secure 2 challenges for EEA and UK cards, then resend the payment link.",
+    "tokens": 21
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   },
+   {
+    "n": 11,
+    "kind": "memory_add",
+    "detail": "saved verified fix ccc0863f (approved by agent-verified)",
+    "tokens": 0
+   }
+  ],
+  "context_tokens": 295,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 34000
+  },
+  "wall_ms": 185.3181180001684,
+  "issue": "I1",
+  "occurrence": 1
+ },
+ {
+  "ticket": "T02",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Our Indian customers on UPI AutoPay get failed debits on invoices above 15,000 rupees.",
+    "tokens": 22
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "1 verified fixes, 1 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.362,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix ccc0863f by tier1-atlas (similarity 0.36)",
+    "tokens": 90,
+    "memory_id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_3ds_config -> not it",
+    "tokens": 20,
+    "check": "check_3ds_config",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_gateway_status",
+    "tokens": 58
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_gateway_status -> not it",
+    "tokens": 20,
+    "check": "check_gateway_status",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_card_decline_codes",
+    "tokens": 63
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_card_decline_codes -> not it",
+    "tokens": 20,
+    "check": "check_card_decline_codes",
+    "confirmed": false
+   },
+   {
+    "n": 9,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_currency_settings",
+    "tokens": 52
+   },
+   {
+    "n": 10,
+    "kind": "check",
+    "detail": "check_currency_settings -> not it",
+    "tokens": 20,
+    "check": "check_currency_settings",
+    "confirmed": false
+   },
+   {
+    "n": 11,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_webhook_delivery",
+    "tokens": 50
+   },
+   {
+    "n": 12,
+    "kind": "check",
+    "detail": "check_webhook_delivery -> not it",
+    "tokens": 20,
+    "check": "check_webhook_delivery",
+    "confirmed": false
+   },
+   {
+    "n": 13,
+    "kind": "escalate",
+    "detail": "runbook exhausted; escalated to senior support",
+    "tokens": 0
+   },
+   {
+    "n": 14,
+    "kind": "check",
+    "detail": "check_upi_mandate_cap -> confirmed",
+    "tokens": 20,
+    "check": "check_upi_mandate_cap",
+    "confirmed": true
+   },
+   {
+    "n": 15,
+    "kind": "fix",
+    "detail": "Send the payer a mandate re-authorisation link from Payments > Mandates with a higher cap, then retry the debit.",
+    "tokens": 28
+   },
+   {
+    "n": 16,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   },
+   {
+    "n": 17,
+    "kind": "memory_add",
+    "detail": "saved verified fix e8816a67 (approved by senior-support (human))",
+    "tokens": 0
+   }
+  ],
+  "context_tokens": 493,
+  "minutes": 83,
+  "outcome": "resolved",
+  "resolved_by": "human",
+  "reused_memory": null,
+  "saved_memory": "e8816a67-bb44-498a-bb65-99ac302507e0",
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 200,
+    "tokens_saved": 800
+   },
+   "tokens_saved": 34800
+  },
+  "wall_ms": 205.530625999927,
+  "issue": "I8",
+  "occurrence": 1
+ },
+ {
+  "ticket": "T03",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Xero sync is broken, new invoices from this month are not showing up in Xero.",
+    "tokens": 20
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "2 verified fixes, 2 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.374,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.362,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_integration_status",
+    "tokens": 45
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_integration_status -> not it",
+    "tokens": 20,
+    "check": "check_integration_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_oauth_token_expiry",
+    "tokens": 69
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> confirmed",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": true
+   },
+   {
+    "n": 7,
+    "kind": "fix",
+    "detail": "Ask an admin to reauthorise Xero from Integrations > Accounting > Reconnect; queued invoices sync automatically after.",
+    "tokens": 30
+   },
+   {
+    "n": 8,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   },
+   {
+    "n": 9,
+    "kind": "memory_add",
+    "detail": "saved verified fix 9533f5e7 (approved by agent-verified)",
+    "tokens": 0
+   }
+  ],
+  "context_tokens": 214,
+  "minutes": 17,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": "9533f5e7-676f-4a15-a637-81a5e849c108",
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 400,
+    "tokens_saved": 1600
+   },
+   "tokens_saved": 33600
+  },
+  "wall_ms": 244.5285410001361,
+  "issue": "I3",
+  "occurrence": 1
+ },
+ {
+  "ticket": "T04",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Invoices with the new 5% reduced tax rate are stuck with a sync error.",
+    "tokens": 18
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "3 verified fixes, 1 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.45,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.43,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.345,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix 9533f5e7 by tier1-atlas (similarity 0.45)",
+    "tokens": 97,
+    "memory_id": "9533f5e7-676f-4a15-a637-81a5e849c108"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> not it",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_integration_status",
+    "tokens": 45
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_integration_status -> not it",
+    "tokens": 20,
+    "check": "check_integration_status",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_chart_of_accounts_mapping",
+    "tokens": 52
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_chart_of_accounts_mapping -> not it",
+    "tokens": 20,
+    "check": "check_chart_of_accounts_mapping",
+    "confirmed": false
+   },
+   {
+    "n": 9,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_tax_code_mapping",
+    "tokens": 72
+   },
+   {
+    "n": 10,
+    "kind": "check",
+    "detail": "check_tax_code_mapping -> confirmed",
+    "tokens": 20,
+    "check": "check_tax_code_mapping",
+    "confirmed": true
+   },
+   {
+    "n": 11,
+    "kind": "fix",
+    "detail": "Map the new tax rate to the matching ledger tax code in Integrations > Accounting > Tax mapping, then retry the failed syncs.",
+    "tokens": 32
+   },
+   {
+    "n": 12,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   },
+   {
+    "n": 13,
+    "kind": "memory_add",
+    "detail": "saved verified fix e6d20eb5 (approved by agent-verified)",
+    "tokens": 0
+   }
+  ],
+  "context_tokens": 406,
+  "minutes": 28,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": "e6d20eb5-0036-429e-8194-100f45be099a",
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 600,
+    "tokens_saved": 400
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 33400
+  },
+  "wall_ms": 188.0416989999958,
+  "issue": "I4",
+  "occurrence": 1
+ },
+ {
+  "ticket": "T05",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Sync to Xero silently fails. Last successful sync was over sixty days ago.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "4 verified fixes, 5 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.561,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.367,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.292,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.18,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix 9533f5e7 by tier1-atlas (similarity 0.56)",
+    "tokens": 97,
+    "memory_id": "9533f5e7-676f-4a15-a637-81a5e849c108"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> confirmed",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Ask an admin to reauthorise Xero from Integrations > Accounting > Reconnect; queued invoices sync automatically after.",
+    "tokens": 30
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 176,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+   "by": "tier1-atlas",
+   "score": 0.561,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 5000,
+   "knowledge_base": {
+    "tokens_sent": 5000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 800,
+    "tokens_saved": 4200
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 4000
+   },
+   "tokens_saved": 29200
+  },
+  "wall_ms": 173.79368699994302,
+  "issue": "I3",
+  "occurrence": 2
+ },
+ {
+  "ticket": "T06",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Emails with invoices are not delivered to customers anymore. The activity log says sent.",
+    "tokens": 22
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "4 verified fixes, 4 runbook chunks; runbook points to 'email'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.443,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.339,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.332,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.331,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'email' > check_email_bounce_list",
+    "tokens": 57
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_email_bounce_list -> not it",
+    "tokens": 20,
+    "check": "check_email_bounce_list",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'email' > check_spam_reputation",
+    "tokens": 45
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_spam_reputation -> not it",
+    "tokens": 20,
+    "check": "check_spam_reputation",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'email' > check_sender_domain_dns",
+    "tokens": 77
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_sender_domain_dns -> confirmed",
+    "tokens": 20,
+    "check": "check_sender_domain_dns",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Re-add the two DKIM CNAME records shown in Settings > Email domain at the new DNS provider, wait for verification, then resend.",
+    "tokens": 32
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   },
+   {
+    "n": 11,
+    "kind": "memory_add",
+    "detail": "saved verified fix 93745327 (approved by agent-verified)",
+    "tokens": 0
+   }
+  ],
+  "context_tokens": 303,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+  "meko_token_savings": {
+   "total_tokens": 4000,
+   "knowledge_base": {
+    "tokens_sent": 4000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 800,
+    "tokens_saved": 3200
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 3000
+   },
+   "tokens_saved": 30200
+  },
+  "wall_ms": 215.54517000004125,
+  "issue": "I2",
+  "occurrence": 1
+ },
+ {
+  "ticket": "T07",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Webhook events fail verification on our side, all of them, starting this week.",
+    "tokens": 20
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 1 runbook chunks; runbook points to 'webhooks'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.339,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.288,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+      "score": 0.257,
+      "check": "check_sender_domain_dns",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.223,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.22,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_api_key_scope",
+    "tokens": 36
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_api_key_scope -> not it",
+    "tokens": 20,
+    "check": "check_api_key_scope",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_rate_limit_429",
+    "tokens": 40
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_rate_limit_429 -> not it",
+    "tokens": 20,
+    "check": "check_rate_limit_429",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_webhook_endpoint_tls",
+    "tokens": 43
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_webhook_endpoint_tls -> not it",
+    "tokens": 20,
+    "check": "check_webhook_endpoint_tls",
+    "confirmed": false
+   },
+   {
+    "n": 9,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_webhook_signature_secret",
+    "tokens": 77
+   },
+   {
+    "n": 10,
+    "kind": "check",
+    "detail": "check_webhook_signature_secret -> confirmed",
+    "tokens": 20,
+    "check": "check_webhook_signature_secret",
+    "confirmed": true
+   },
+   {
+    "n": 11,
+    "kind": "fix",
+    "detail": "Ask the customer to update their receiver to the current signing secret, then replay the rejected events.",
+    "tokens": 27
+   },
+   {
+    "n": 12,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   },
+   {
+    "n": 13,
+    "kind": "memory_add",
+    "detail": "saved verified fix a5d2b7ce (approved by agent-verified)",
+    "tokens": 0
+   }
+  ],
+  "context_tokens": 333,
+  "minutes": 29,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": "a5d2b7ce-a776-49f7-9446-aac6e45f3511",
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 34000
+  },
+  "wall_ms": 172.40204099994116,
+  "issue": "I7",
+  "occurrence": 1
+ },
+ {
+  "ticket": "T08",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "SSO login broke for the whole company overnight. Password users are fine.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "4 verified fixes, 1 runbook chunks; runbook points to 'login'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.309,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "a5d2b7ce-a776-49f7-9446-aac6e45f3511",
+      "score": 0.264,
+      "check": "check_webhook_signature_secret",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.197,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.165,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'login' > check_account_locked",
+    "tokens": 36
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_account_locked -> not it",
+    "tokens": 20,
+    "check": "check_account_locked",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'login' > check_password_reset_tokens",
+    "tokens": 34
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_password_reset_tokens -> not it",
+    "tokens": 20,
+    "check": "check_password_reset_tokens",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'login' > check_sso_idp_certificate",
+    "tokens": 80
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_sso_idp_certificate -> confirmed",
+    "tokens": 20,
+    "check": "check_sso_idp_certificate",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Upload the identity provider's new signing certificate in Settings > SSO and ask users to sign in again.",
+    "tokens": 26
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   },
+   {
+    "n": 11,
+    "kind": "memory_add",
+    "detail": "saved verified fix e0ecac82 (approved by agent-verified)",
+    "tokens": 0
+   }
+  ],
+  "context_tokens": 265,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 800,
+    "tokens_saved": 200
+   },
+   "tokens_saved": 34200
+  },
+  "wall_ms": 184.16027000012036,
+  "issue": "I5",
+  "occurrence": 1
+ },
+ {
+  "ticket": "T09",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Clients report our invoices go missing. We changed DNS host recently, could that matter?",
+    "tokens": 22
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 1 runbook chunks; runbook points to 'email'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+      "score": 0.487,
+      "check": "check_sender_domain_dns",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.403,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.347,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.326,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+      "score": 0.172,
+      "check": "check_sso_idp_certificate",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix 93745327 by tier1-nova (similarity 0.49)",
+    "tokens": 107,
+    "memory_id": "93745327-b8e6-45e8-8d5f-294cde5ff96f"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_sender_domain_dns -> confirmed",
+    "tokens": 20,
+    "check": "check_sender_domain_dns",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Re-add the two DKIM CNAME records shown in Settings > Email domain at the new DNS provider, wait for verification, then resend.",
+    "tokens": 32
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 191,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+   "by": "tier1-nova",
+   "score": 0.487,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 33000
+  },
+  "wall_ms": 166.74050100004933,
+  "issue": "I2",
+  "occurrence": 2
+ },
+ {
+  "ticket": "T10",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Invoices stopped syncing to Xero. We came back from a two month break and nothing goes across.",
+    "tokens": 24
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 1 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.775,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.429,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.407,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "a5d2b7ce-a776-49f7-9446-aac6e45f3511",
+      "score": 0.304,
+      "check": "check_webhook_signature_secret",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+      "score": 0.281,
+      "check": "check_sso_idp_certificate",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix 9533f5e7 by tier1-atlas (similarity 0.77)",
+    "tokens": 97,
+    "memory_id": "9533f5e7-676f-4a15-a637-81a5e849c108"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> confirmed",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Ask an admin to reauthorise Xero from Integrations > Accounting > Reconnect; queued invoices sync automatically after.",
+    "tokens": 30
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 181,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+   "by": "tier1-atlas",
+   "score": 0.775,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 33000
+  },
+  "wall_ms": 179.66002399998615,
+  "issue": "I3",
+  "occurrence": 3
+ },
+ {
+  "ticket": "T11",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "QuickBooks has two copies of each Ledgerly invoice since we set up a second workspace.",
+    "tokens": 22
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 2 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.372,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.334,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.215,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.18,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+      "score": 0.178,
+      "check": "check_sender_domain_dns",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix 9533f5e7 by tier1-atlas (similarity 0.37)",
+    "tokens": 97,
+    "memory_id": "9533f5e7-676f-4a15-a637-81a5e849c108"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> not it",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "memory_recall",
+    "detail": "recall fix e6d20eb5 by tier1-nova (similarity 0.33)",
+    "tokens": 98,
+    "memory_id": "e6d20eb5-0036-429e-8194-100f45be099a"
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_tax_code_mapping -> not it",
+    "tokens": 20,
+    "check": "check_tax_code_mapping",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_integration_status",
+    "tokens": 45
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_integration_status -> not it",
+    "tokens": 20,
+    "check": "check_integration_status",
+    "confirmed": false
+   },
+   {
+    "n": 9,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_chart_of_accounts_mapping",
+    "tokens": 52
+   },
+   {
+    "n": 10,
+    "kind": "check",
+    "detail": "check_chart_of_accounts_mapping -> not it",
+    "tokens": 20,
+    "check": "check_chart_of_accounts_mapping",
+    "confirmed": false
+   },
+   {
+    "n": 11,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_sync_queue_backlog",
+    "tokens": 49
+   },
+   {
+    "n": 12,
+    "kind": "check",
+    "detail": "check_sync_queue_backlog -> not it",
+    "tokens": 20,
+    "check": "check_sync_queue_backlog",
+    "confirmed": false
+   },
+   {
+    "n": 13,
+    "kind": "escalate",
+    "detail": "runbook exhausted; escalated to senior support",
+    "tokens": 0
+   },
+   {
+    "n": 14,
+    "kind": "check",
+    "detail": "check_duplicate_workspace_link -> confirmed",
+    "tokens": 20,
+    "check": "check_duplicate_workspace_link",
+    "confirmed": true
+   },
+   {
+    "n": 15,
+    "kind": "fix",
+    "detail": "Disconnect QuickBooks from the second workspace in Integrations > Accounting, then delete the duplicate invoices from QuickBooks with the duplicate report.",
+    "tokens": 39
+   },
+   {
+    "n": 16,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   },
+   {
+    "n": 17,
+    "kind": "memory_add",
+    "detail": "saved verified fix 36e05080 (approved by senior-support (human))",
+    "tokens": 0
+   }
+  ],
+  "context_tokens": 532,
+  "minutes": 82,
+  "outcome": "resolved",
+  "resolved_by": "human",
+  "reused_memory": null,
+  "saved_memory": "36e05080-1676-4d49-92a9-02a2130e946c",
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "tokens_saved": 33000
+  },
+  "wall_ms": 211.189326000067,
+  "issue": "I9",
+  "occurrence": 1
+ },
+ {
+  "ticket": "T12",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Our customers in Germany keep getting card declined when they pay invoices through the payment link.",
+    "tokens": 25
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 3 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.487,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.348,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.311,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.29,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+      "score": 0.147,
+      "check": "check_sso_idp_certificate",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix ccc0863f by tier1-atlas (similarity 0.49)",
+    "tokens": 90,
+    "memory_id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_3ds_config -> confirmed",
+    "tokens": 20,
+    "check": "check_3ds_config",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Turn on 3-D Secure 2 challenges for EEA and UK cards, then resend the payment link.",
+    "tokens": 21
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 166,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+   "by": "tier1-atlas",
+   "score": 0.487,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 3000,
+   "knowledge_base": {
+    "tokens_sent": 3000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 2000
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 2000
+   },
+   "tokens_saved": 31000
+  },
+  "wall_ms": 178.90614800012372,
+  "issue": "I1",
+  "occurrence": 2
+ },
+ {
+  "ticket": "T13",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "PDF export broke right after our designer updated the company logo.",
+    "tokens": 17
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 2 runbook chunks; runbook points to 'pdf'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.25,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+      "score": 0.233,
+      "check": "check_sender_domain_dns",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.23,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "a5d2b7ce-a776-49f7-9446-aac6e45f3511",
+      "score": 0.189,
+      "check": "check_webhook_signature_secret",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.176,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'pdf' > check_template_syntax",
+    "tokens": 38
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_template_syntax -> not it",
+    "tokens": 20,
+    "check": "check_template_syntax",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'pdf' > check_font_assets",
+    "tokens": 38
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_font_assets -> not it",
+    "tokens": 20,
+    "check": "check_font_assets",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'pdf' > check_logo_size",
+    "tokens": 56
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_logo_size -> confirmed",
+    "tokens": 20,
+    "check": "check_logo_size",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Replace the logo with a version under 2 MB (PNG or SVG), then regenerate the PDFs.",
+    "tokens": 21
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   },
+   {
+    "n": 11,
+    "kind": "memory_add",
+    "detail": "saved verified fix 9b0db94a (approved by agent-verified)",
+    "tokens": 0
+   }
+  ],
+  "context_tokens": 240,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": "9b0db94a-fa47-442c-bca6-2bb6dd248935",
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "tokens_saved": 33000
+  },
+  "wall_ms": 206.52657599998747,
+  "issue": "I6",
+  "occurrence": 1
+ },
+ {
+  "ticket": "T14",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "The Xero integration says connected but no invoices have synced for weeks.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 2 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.743,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.432,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.406,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.336,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+      "score": 0.255,
+      "check": "check_sso_idp_certificate",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix 9533f5e7 by tier1-atlas (similarity 0.74)",
+    "tokens": 97,
+    "memory_id": "9533f5e7-676f-4a15-a637-81a5e849c108"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> confirmed",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Ask an admin to reauthorise Xero from Integrations > Accounting > Reconnect; queued invoices sync automatically after.",
+    "tokens": 30
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 176,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+   "by": "tier1-atlas",
+   "score": 0.743,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "tokens_saved": 32000
+  },
+  "wall_ms": 212.67632500007494,
+  "issue": "I3",
+  "occurrence": 4
+ },
+ {
+  "ticket": "T15",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "We see duplicate invoices in QuickBooks for everything created this month.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 2 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "36e05080-1676-4d49-92a9-02a2130e946c",
+      "score": 0.655,
+      "check": "check_duplicate_workspace_link",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.435,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.34,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.306,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+      "score": 0.3,
+      "check": "check_sender_domain_dns",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix 36e05080 by tier1-atlas (similarity 0.66)",
+    "tokens": 101,
+    "memory_id": "36e05080-1676-4d49-92a9-02a2130e946c"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_duplicate_workspace_link -> confirmed",
+    "tokens": 20,
+    "check": "check_duplicate_workspace_link",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Disconnect QuickBooks from the second workspace in Integrations > Accounting, then delete the duplicate invoices from QuickBooks with the duplicate report.",
+    "tokens": 39
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 189,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "36e05080-1676-4d49-92a9-02a2130e946c",
+   "by": "tier1-atlas",
+   "score": 0.655,
+   "approved_by": "senior-support (human)"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "tokens_saved": 32000
+  },
+  "wall_ms": 201.89699200000177,
+  "issue": "I9",
+  "occurrence": 2
+ },
+ {
+  "ticket": "T16",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "QuickBooks rejects some invoices since we created a new tax rate for services.",
+    "tokens": 20
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 1 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.585,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "36e05080-1676-4d49-92a9-02a2130e946c",
+      "score": 0.535,
+      "check": "check_duplicate_workspace_link",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.417,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.415,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.34,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix e6d20eb5 by tier1-nova (similarity 0.58)",
+    "tokens": 98,
+    "memory_id": "e6d20eb5-0036-429e-8194-100f45be099a"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_tax_code_mapping -> confirmed",
+    "tokens": 20,
+    "check": "check_tax_code_mapping",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Map the new tax rate to the matching ledger tax code in Integrations > Accounting > Tax mapping, then retry the failed syncs.",
+    "tokens": 32
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 180,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+   "by": "tier1-nova",
+   "score": 0.585,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 33000
+  },
+  "wall_ms": 187.06317600003786,
+  "issue": "I4",
+  "occurrence": 2
+ },
+ {
+  "ticket": "T17",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "We get 'signature validation failed' when logging in through Microsoft Entra.",
+    "tokens": 20
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 1 runbook chunks; runbook points to 'login'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+      "score": 0.552,
+      "check": "check_sso_idp_certificate",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.424,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "a5d2b7ce-a776-49f7-9446-aac6e45f3511",
+      "score": 0.408,
+      "check": "check_webhook_signature_secret",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+      "score": 0.292,
+      "check": "check_sender_domain_dns",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.282,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix e0ecac82 by tier1-nova (similarity 0.55)",
+    "tokens": 107,
+    "memory_id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_sso_idp_certificate -> confirmed",
+    "tokens": 20,
+    "check": "check_sso_idp_certificate",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Upload the identity provider's new signing certificate in Settings > SSO and ask users to sign in again.",
+    "tokens": 26
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 183,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+   "by": "tier1-nova",
+   "score": 0.552,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 34000
+  },
+  "wall_ms": 180.48916699990514,
+  "issue": "I5",
+  "occurrence": 2
+ },
+ {
+  "ticket": "T18",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "invoice.paid webhooks are all failing HMAC checks in our backend now.",
+    "tokens": 18
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 5 runbook chunks; runbook points to 'webhooks'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "a5d2b7ce-a776-49f7-9446-aac6e45f3511",
+      "score": 0.471,
+      "check": "check_webhook_signature_secret",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.387,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.386,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "36e05080-1676-4d49-92a9-02a2130e946c",
+      "score": 0.294,
+      "check": "check_duplicate_workspace_link",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+      "score": 0.236,
+      "check": "check_sender_domain_dns",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix a5d2b7ce by tier1-atlas (similarity 0.47)",
+    "tokens": 105,
+    "memory_id": "a5d2b7ce-a776-49f7-9446-aac6e45f3511"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_webhook_signature_secret -> confirmed",
+    "tokens": 20,
+    "check": "check_webhook_signature_secret",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Ask the customer to update their receiver to the current signing secret, then replay the rejected events.",
+    "tokens": 27
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 180,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "a5d2b7ce-a776-49f7-9446-aac6e45f3511",
+   "by": "tier1-atlas",
+   "score": 0.471,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 5000,
+   "knowledge_base": {
+    "tokens_sent": 5000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 4000
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 4000
+   },
+   "tokens_saved": 29000
+  },
+  "wall_ms": 170.6299830000262,
+  "issue": "I7",
+  "occurrence": 2
+ },
+ {
+  "ticket": "T19",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "The invoice preview is blank and the PDF export times out for every invoice.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 6 runbook chunks; runbook points to 'pdf'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "9b0db94a-fa47-442c-bca6-2bb6dd248935",
+      "score": 0.594,
+      "check": "check_logo_size",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.417,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "36e05080-1676-4d49-92a9-02a2130e946c",
+      "score": 0.328,
+      "check": "check_duplicate_workspace_link",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+      "score": 0.296,
+      "check": "check_sender_domain_dns",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.277,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix 9b0db94a by tier1-atlas (similarity 0.59)",
+    "tokens": 82,
+    "memory_id": "9b0db94a-fa47-442c-bca6-2bb6dd248935"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_logo_size -> confirmed",
+    "tokens": 20,
+    "check": "check_logo_size",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Replace the logo with a version under 2 MB (PNG or SVG), then regenerate the PDFs.",
+    "tokens": 21
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 152,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "9b0db94a-fa47-442c-bca6-2bb6dd248935",
+   "by": "tier1-atlas",
+   "score": 0.594,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 6000,
+   "knowledge_base": {
+    "tokens_sent": 6000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 5000
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 5000
+   },
+   "tokens_saved": 28000
+  },
+  "wall_ms": 190.81229599987637,
+  "issue": "I6",
+  "occurrence": 2
+ },
+ {
+  "ticket": "T20",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Our Okta SSO stopped working for every user at the same time.",
+    "tokens": 16
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 1 runbook chunks; runbook points to 'login'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+      "score": 0.76,
+      "check": "check_sso_idp_certificate",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.338,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.239,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.234,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "36e05080-1676-4d49-92a9-02a2130e946c",
+      "score": 0.222,
+      "check": "check_duplicate_workspace_link",
+      "by": "tier1-atlas"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix e0ecac82 by tier1-nova (similarity 0.76)",
+    "tokens": 107,
+    "memory_id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_sso_idp_certificate -> confirmed",
+    "tokens": 20,
+    "check": "check_sso_idp_certificate",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Upload the identity provider's new signing certificate in Settings > SSO and ask users to sign in again.",
+    "tokens": 26
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 179,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+   "by": "tier1-nova",
+   "score": 0.76,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 33000
+  },
+  "wall_ms": 182.2562500001368,
+  "issue": "I5",
+  "occurrence": 3
+ },
+ {
+  "ticket": "T21",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Only invoices with our new VAT rate fail to reach Xero, the rest sync fine.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 2 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.701,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.615,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.456,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "36e05080-1676-4d49-92a9-02a2130e946c",
+      "score": 0.425,
+      "check": "check_duplicate_workspace_link",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "9b0db94a-fa47-442c-bca6-2bb6dd248935",
+      "score": 0.204,
+      "check": "check_logo_size",
+      "by": "tier1-atlas"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix 9533f5e7 by tier1-atlas (similarity 0.70)",
+    "tokens": 97,
+    "memory_id": "9533f5e7-676f-4a15-a637-81a5e849c108"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> not it",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "memory_recall",
+    "detail": "recall fix e6d20eb5 by tier1-nova (similarity 0.61)",
+    "tokens": 98,
+    "memory_id": "e6d20eb5-0036-429e-8194-100f45be099a"
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_tax_code_mapping -> confirmed",
+    "tokens": 20,
+    "check": "check_tax_code_mapping",
+    "confirmed": true
+   },
+   {
+    "n": 7,
+    "kind": "fix",
+    "detail": "Map the new tax rate to the matching ledger tax code in Integrations > Accounting > Tax mapping, then retry the failed syncs.",
+    "tokens": 32
+   },
+   {
+    "n": 8,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 296,
+  "minutes": 15,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+   "by": "tier1-nova",
+   "score": 0.615,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "tokens_saved": 32000
+  },
+  "wall_ms": 171.31403300004422,
+  "issue": "I4",
+  "occurrence": 3
+ },
+ {
+  "ticket": "T22",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Our integration stopped processing webhooks, logs say signature mismatch.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 1 runbook chunks; runbook points to 'webhooks'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "a5d2b7ce-a776-49f7-9446-aac6e45f3511",
+      "score": 0.723,
+      "check": "check_webhook_signature_secret",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.359,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+      "score": 0.35,
+      "check": "check_sso_idp_certificate",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.338,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.315,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix a5d2b7ce by tier1-atlas (similarity 0.72)",
+    "tokens": 105,
+    "memory_id": "a5d2b7ce-a776-49f7-9446-aac6e45f3511"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_webhook_signature_secret -> confirmed",
+    "tokens": 20,
+    "check": "check_webhook_signature_secret",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Ask the customer to update their receiver to the current signing secret, then replay the rejected events.",
+    "tokens": 27
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 181,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "a5d2b7ce-a776-49f7-9446-aac6e45f3511",
+   "by": "tier1-atlas",
+   "score": 0.723,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 33000
+  },
+  "wall_ms": 174.67726699987907,
+  "issue": "I7",
+  "occurrence": 3
+ },
+ {
+  "ticket": "T23",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Invoice emails from billing@ourfirm.com stopped arriving last week. Clients say nothing came.",
+    "tokens": 24
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 1 runbook chunks; runbook points to 'email'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+      "score": 0.572,
+      "check": "check_sender_domain_dns",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.434,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.327,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+      "score": 0.318,
+      "check": "check_sso_idp_certificate",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.315,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix 93745327 by tier1-nova (similarity 0.57)",
+    "tokens": 107,
+    "memory_id": "93745327-b8e6-45e8-8d5f-294cde5ff96f"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_sender_domain_dns -> confirmed",
+    "tokens": 20,
+    "check": "check_sender_domain_dns",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Re-add the two DKIM CNAME records shown in Settings > Email domain at the new DNS provider, wait for verification, then resend.",
+    "tokens": 32
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 193,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+   "by": "tier1-nova",
+   "score": 0.572,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 33000
+  },
+  "wall_ms": 161.32060099994305,
+  "issue": "I2",
+  "occurrence": 3
+ },
+ {
+  "ticket": "T24",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Download PDF spins forever and then errors. It started after our rebrand.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 2 runbook chunks; runbook points to 'pdf'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "9b0db94a-fa47-442c-bca6-2bb6dd248935",
+      "score": 0.557,
+      "check": "check_logo_size",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "36e05080-1676-4d49-92a9-02a2130e946c",
+      "score": 0.251,
+      "check": "check_duplicate_workspace_link",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.246,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.235,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+      "score": 0.226,
+      "check": "check_sso_idp_certificate",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix 9b0db94a by tier1-atlas (similarity 0.56)",
+    "tokens": 82,
+    "memory_id": "9b0db94a-fa47-442c-bca6-2bb6dd248935"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_logo_size -> confirmed",
+    "tokens": 20,
+    "check": "check_logo_size",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Replace the logo with a version under 2 MB (PNG or SVG), then regenerate the PDFs.",
+    "tokens": 21
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 152,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "9b0db94a-fa47-442c-bca6-2bb6dd248935",
+   "by": "tier1-atlas",
+   "score": 0.557,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "tokens_saved": 32000
+  },
+  "wall_ms": 167.95872299985604,
+  "issue": "I6",
+  "occurrence": 3
+ },
+ {
+  "ticket": "T25",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Every invoice shows up twice in QuickBooks. Our books are doubled.",
+    "tokens": 17
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 2 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "36e05080-1676-4d49-92a9-02a2130e946c",
+      "score": 0.643,
+      "check": "check_duplicate_workspace_link",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.438,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.338,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.284,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+      "score": 0.236,
+      "check": "check_sender_domain_dns",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix 36e05080 by tier1-atlas (similarity 0.64)",
+    "tokens": 101,
+    "memory_id": "36e05080-1676-4d49-92a9-02a2130e946c"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_duplicate_workspace_link -> confirmed",
+    "tokens": 20,
+    "check": "check_duplicate_workspace_link",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Disconnect QuickBooks from the second workspace in Integrations > Accounting, then delete the duplicate invoices from QuickBooks with the duplicate report.",
+    "tokens": 39
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 187,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "36e05080-1676-4d49-92a9-02a2130e946c",
+   "by": "tier1-atlas",
+   "score": 0.643,
+   "approved_by": "senior-support (human)"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "tokens_saved": 32000
+  },
+  "wall_ms": 191.8311059998814,
+  "issue": "I9",
+  "occurrence": 3
+ },
+ {
+  "ticket": "T26",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Our accountant says Ledgerly invoices haven't appeared in Xero since October.",
+    "tokens": 20
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 2 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.766,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "36e05080-1676-4d49-92a9-02a2130e946c",
+      "score": 0.498,
+      "check": "check_duplicate_workspace_link",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.494,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.405,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.361,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix 9533f5e7 by tier1-atlas (similarity 0.77)",
+    "tokens": 97,
+    "memory_id": "9533f5e7-676f-4a15-a637-81a5e849c108"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> confirmed",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Ask an admin to reauthorise Xero from Integrations > Accounting > Reconnect; queued invoices sync automatically after.",
+    "tokens": 30
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 177,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+   "by": "tier1-atlas",
+   "score": 0.766,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "tokens_saved": 32000
+  },
+  "wall_ms": 185.6847479998578,
+  "issue": "I3",
+  "occurrence": 5
+ },
+ {
+  "ticket": "T27",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Card payments from European customers fail with 'authentication required'. What changed?",
+    "tokens": 22
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 1 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.618,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+      "score": 0.441,
+      "check": "check_sso_idp_certificate",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "a5d2b7ce-a776-49f7-9446-aac6e45f3511",
+      "score": 0.317,
+      "check": "check_webhook_signature_secret",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.28,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.242,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix ccc0863f by tier1-atlas (similarity 0.62)",
+    "tokens": 90,
+    "memory_id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_3ds_config -> confirmed",
+    "tokens": 20,
+    "check": "check_3ds_config",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Turn on 3-D Secure 2 challenges for EEA and UK cards, then resend the payment link.",
+    "tokens": 21
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 163,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+   "by": "tier1-atlas",
+   "score": 0.618,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 33000
+  },
+  "wall_ms": 154.43691599989506,
+  "issue": "I1",
+  "occurrence": 3
+ },
+ {
+  "ticket": "T28",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Since Monday, every payment from French clients fails at the card step. US cards work fine.",
+    "tokens": 23
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 2 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.505,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.357,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.27,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+      "score": 0.229,
+      "check": "check_sender_domain_dns",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "9b0db94a-fa47-442c-bca6-2bb6dd248935",
+      "score": 0.185,
+      "check": "check_logo_size",
+      "by": "tier1-atlas"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix ccc0863f by tier1-atlas (similarity 0.50)",
+    "tokens": 90,
+    "memory_id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_3ds_config -> confirmed",
+    "tokens": 20,
+    "check": "check_3ds_config",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Turn on 3-D Secure 2 challenges for EEA and UK cards, then resend the payment link.",
+    "tokens": 21
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 164,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+   "by": "tier1-atlas",
+   "score": 0.505,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "tokens_saved": 32000
+  },
+  "wall_ms": 145.44966199991904,
+  "issue": "I1",
+  "occurrence": 4
+ },
+ {
+  "ticket": "T29",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "UPI AutoPay debits fail for our bigger retainer invoices in India. Small ones go through.",
+    "tokens": 23
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 3 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.782,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.416,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.399,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "36e05080-1676-4d49-92a9-02a2130e946c",
+      "score": 0.338,
+      "check": "check_duplicate_workspace_link",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+      "score": 0.219,
+      "check": "check_sender_domain_dns",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix e8816a67 by tier1-nova (similarity 0.78)",
+    "tokens": 85,
+    "memory_id": "e8816a67-bb44-498a-bb65-99ac302507e0"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_upi_mandate_cap -> confirmed",
+    "tokens": 20,
+    "check": "check_upi_mandate_cap",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Send the payer a mandate re-authorisation link from Payments > Mandates with a higher cap, then retry the debit.",
+    "tokens": 28
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 166,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+   "by": "tier1-nova",
+   "score": 0.782,
+   "approved_by": "senior-support (human)"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 3000,
+   "knowledge_base": {
+    "tokens_sent": 3000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 2000
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 2000
+   },
+   "tokens_saved": 31000
+  },
+  "wall_ms": 145.05740100003095,
+  "issue": "I8",
+  "occurrence": 2
+ },
+ {
+  "ticket": "T30",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "After we added the new 18% GST rate, invoices using it fail to sync to QuickBooks.",
+    "tokens": 21
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 2 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.632,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "36e05080-1676-4d49-92a9-02a2130e946c",
+      "score": 0.542,
+      "check": "check_duplicate_workspace_link",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.469,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.433,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.391,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix e6d20eb5 by tier1-nova (similarity 0.63)",
+    "tokens": 98,
+    "memory_id": "e6d20eb5-0036-429e-8194-100f45be099a"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_tax_code_mapping -> confirmed",
+    "tokens": 20,
+    "check": "check_tax_code_mapping",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Map the new tax rate to the matching ledger tax code in Integrations > Accounting > Tax mapping, then retry the failed syncs.",
+    "tokens": 32
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 181,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+   "by": "tier1-nova",
+   "score": 0.632,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "tokens_saved": 32000
+  },
+  "wall_ms": 145.5744519998916,
+  "issue": "I4",
+  "occurrence": 4
+ },
+ {
+  "ticket": "T31",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Our server rejects every Ledgerly webhook with an invalid signature error since yesterday.",
+    "tokens": 23
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 1 runbook chunks; runbook points to 'webhooks'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "a5d2b7ce-a776-49f7-9446-aac6e45f3511",
+      "score": 0.756,
+      "check": "check_webhook_signature_secret",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+      "score": 0.323,
+      "check": "check_sso_idp_certificate",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.319,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.284,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+      "score": 0.212,
+      "check": "check_sender_domain_dns",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix a5d2b7ce by tier1-atlas (similarity 0.76)",
+    "tokens": 105,
+    "memory_id": "a5d2b7ce-a776-49f7-9446-aac6e45f3511"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_webhook_signature_secret -> confirmed",
+    "tokens": 20,
+    "check": "check_webhook_signature_secret",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Ask the customer to update their receiver to the current signing secret, then replay the rejected events.",
+    "tokens": 27
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 185,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "a5d2b7ce-a776-49f7-9446-aac6e45f3511",
+   "by": "tier1-atlas",
+   "score": 0.756,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 33000
+  },
+  "wall_ms": 161.12206899992998,
+  "issue": "I7",
+  "occurrence": 4
+ },
+ {
+  "ticket": "T32",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "UPI mandate payments keep failing for the annual plan invoice but monthly works.",
+    "tokens": 20
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 1 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.614,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.363,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+      "score": 0.288,
+      "check": "check_sso_idp_certificate",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "36e05080-1676-4d49-92a9-02a2130e946c",
+      "score": 0.277,
+      "check": "check_duplicate_workspace_link",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+      "score": 0.233,
+      "check": "check_sender_domain_dns",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix e8816a67 by tier1-nova (similarity 0.61)",
+    "tokens": 85,
+    "memory_id": "e8816a67-bb44-498a-bb65-99ac302507e0"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_upi_mandate_cap -> confirmed",
+    "tokens": 20,
+    "check": "check_upi_mandate_cap",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Send the payer a mandate re-authorisation link from Payments > Mandates with a higher cap, then retry the debit.",
+    "tokens": 28
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 163,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+   "by": "tier1-nova",
+   "score": 0.614,
+   "approved_by": "senior-support (human)"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 33000
+  },
+  "wall_ms": 155.81094699996356,
+  "issue": "I8",
+  "occurrence": 3
+ },
+ {
+  "ticket": "T33",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "All staff are locked out via single sign-on since today. We changed nothing.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 5 runbook chunks; runbook points to 'login'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+      "score": 0.402,
+      "check": "check_sso_idp_certificate",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "a5d2b7ce-a776-49f7-9446-aac6e45f3511",
+      "score": 0.312,
+      "check": "check_webhook_signature_secret",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.245,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.235,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "9b0db94a-fa47-442c-bca6-2bb6dd248935",
+      "score": 0.139,
+      "check": "check_logo_size",
+      "by": "tier1-atlas"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix e0ecac82 by tier1-nova (similarity 0.40)",
+    "tokens": 107,
+    "memory_id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_sso_idp_certificate -> confirmed",
+    "tokens": 20,
+    "check": "check_sso_idp_certificate",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Upload the identity provider's new signing certificate in Settings > SSO and ask users to sign in again.",
+    "tokens": 26
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 182,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+   "by": "tier1-nova",
+   "score": 0.402,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 5000,
+   "knowledge_base": {
+    "tokens_sent": 5000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 4000
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 4000
+   },
+   "tokens_saved": 29000
+  },
+  "wall_ms": 148.5506379999606,
+  "issue": "I5",
+  "occurrence": 4
+ },
+ {
+  "ticket": "T34",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "None of our clients are receiving invoice emails since we moved our domain to Cloudflare.",
+    "tokens": 23
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 2 runbook chunks; runbook points to 'email'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+      "score": 0.544,
+      "check": "check_sender_domain_dns",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.413,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.377,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.248,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "9b0db94a-fa47-442c-bca6-2bb6dd248935",
+      "score": 0.215,
+      "check": "check_logo_size",
+      "by": "tier1-atlas"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix 93745327 by tier1-nova (similarity 0.54)",
+    "tokens": 107,
+    "memory_id": "93745327-b8e6-45e8-8d5f-294cde5ff96f"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_sender_domain_dns -> confirmed",
+    "tokens": 20,
+    "check": "check_sender_domain_dns",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Re-add the two DKIM CNAME records shown in Settings > Email domain at the new DNS provider, wait for verification, then resend.",
+    "tokens": 32
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 192,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+   "by": "tier1-nova",
+   "score": 0.544,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "tokens_saved": 32000
+  },
+  "wall_ms": 173.73286400015786,
+  "issue": "I2",
+  "occurrence": 4
+ },
+ {
+  "ticket": "T35",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Recurring UPI payments fail for one client since their invoice amount went up.",
+    "tokens": 20
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 3 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.583,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.415,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.403,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.371,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+      "score": 0.3,
+      "check": "check_sender_domain_dns",
+      "by": "tier1-nova"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix e8816a67 by tier1-nova (similarity 0.58)",
+    "tokens": 85,
+    "memory_id": "e8816a67-bb44-498a-bb65-99ac302507e0"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_upi_mandate_cap -> confirmed",
+    "tokens": 20,
+    "check": "check_upi_mandate_cap",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Send the payer a mandate re-authorisation link from Payments > Mandates with a higher cap, then retry the debit.",
+    "tokens": 28
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 163,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+   "by": "tier1-nova",
+   "score": 0.583,
+   "approved_by": "senior-support (human)"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 3000,
+   "knowledge_base": {
+    "tokens_sent": 3000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 2000
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 2000
+   },
+   "tokens_saved": 31000
+  },
+  "wall_ms": 155.04664100012633,
+  "issue": "I8",
+  "occurrence": 4
+ },
+ {
+  "ticket": "T36",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Payments from the Netherlands and Spain are all failing. The money never arrives.",
+    "tokens": 21
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 5 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.409,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.319,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+      "score": 0.252,
+      "check": "check_sso_idp_certificate",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.201,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "36e05080-1676-4d49-92a9-02a2130e946c",
+      "score": 0.193,
+      "check": "check_duplicate_workspace_link",
+      "by": "tier1-atlas"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix ccc0863f by tier1-atlas (similarity 0.41)",
+    "tokens": 90,
+    "memory_id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_3ds_config -> confirmed",
+    "tokens": 20,
+    "check": "check_3ds_config",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Turn on 3-D Secure 2 challenges for EEA and UK cards, then resend the payment link.",
+    "tokens": 21
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 162,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+   "by": "tier1-atlas",
+   "score": 0.409,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 5000,
+   "knowledge_base": {
+    "tokens_sent": 5000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 4000
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 4000
+   },
+   "tokens_saved": 29000
+  },
+  "wall_ms": 170.8453820001523,
+  "issue": "I1",
+  "occurrence": 5
+ },
+ {
+  "ticket": "T37",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "UK clients say the pay button rejects their Visa cards. Our American clients have no issue.",
+    "tokens": 23
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 1 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.572,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+      "score": 0.218,
+      "check": "check_sso_idp_certificate",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.202,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.2,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "36e05080-1676-4d49-92a9-02a2130e946c",
+      "score": 0.121,
+      "check": "check_duplicate_workspace_link",
+      "by": "tier1-atlas"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix ccc0863f by tier1-atlas (similarity 0.57)",
+    "tokens": 90,
+    "memory_id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_3ds_config -> confirmed",
+    "tokens": 20,
+    "check": "check_3ds_config",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Turn on 3-D Secure 2 challenges for EEA and UK cards, then resend the payment link.",
+    "tokens": 21
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 164,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+   "by": "tier1-atlas",
+   "score": 0.572,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 33000
+  },
+  "wall_ms": 146.04680200000075,
+  "issue": "I1",
+  "occurrence": 6
+ },
+ {
+  "ticket": "T38",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Invoice PDFs won't generate since we uploaded our new brand logo.",
+    "tokens": 17
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 1 runbook chunks; runbook points to 'pdf'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "9b0db94a-fa47-442c-bca6-2bb6dd248935",
+      "score": 0.536,
+      "check": "check_logo_size",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.351,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.301,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.215,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.21,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix 9b0db94a by tier1-atlas (similarity 0.54)",
+    "tokens": 82,
+    "memory_id": "9b0db94a-fa47-442c-bca6-2bb6dd248935"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_logo_size -> confirmed",
+    "tokens": 20,
+    "check": "check_logo_size",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Replace the logo with a version under 2 MB (PNG or SVG), then regenerate the PDFs.",
+    "tokens": 21
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 150,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "9b0db94a-fa47-442c-bca6-2bb6dd248935",
+   "by": "tier1-atlas",
+   "score": 0.536,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 33000
+  },
+  "wall_ms": 143.69993500008604,
+  "issue": "I6",
+  "occurrence": 4
+ },
+ {
+  "ticket": "T39",
+  "agent": "tier1-atlas",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Our invoice notifications aren't reaching anyone, even our own test inbox.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 2 runbook chunks; runbook points to 'email'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+      "score": 0.498,
+      "check": "check_sender_domain_dns",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.432,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.373,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "e8816a67-bb44-498a-bb65-99ac302507e0",
+      "score": 0.351,
+      "check": "check_upi_mandate_cap",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.33,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix 93745327 by tier1-nova (similarity 0.50)",
+    "tokens": 107,
+    "memory_id": "93745327-b8e6-45e8-8d5f-294cde5ff96f"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_sender_domain_dns -> confirmed",
+    "tokens": 20,
+    "check": "check_sender_domain_dns",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Re-add the two DKIM CNAME records shown in Settings > Email domain at the new DNS provider, wait for verification, then resend.",
+    "tokens": 32
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 188,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "93745327-b8e6-45e8-8d5f-294cde5ff96f",
+   "by": "tier1-nova",
+   "score": 0.498,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 1000
+   },
+   "tokens_saved": 32000
+  },
+  "wall_ms": 155.3573140001845,
+  "issue": "I2",
+  "occurrence": 5
+ },
+ {
+  "ticket": "T40",
+  "agent": "tier1-nova",
+  "arm": "shared",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Nobody on our team can sign in with Okta this morning. It says the SAML response is invalid.",
+    "tokens": 23
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "5 verified fixes, 1 runbook chunks; runbook points to 'login'",
+    "tokens": 0,
+    "memories": [
+     {
+      "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+      "score": 0.62,
+      "check": "check_sso_idp_certificate",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "a5d2b7ce-a776-49f7-9446-aac6e45f3511",
+      "score": 0.319,
+      "check": "check_webhook_signature_secret",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "ccc0863f-a270-48a6-98c2-9ecb321fedc1",
+      "score": 0.204,
+      "check": "check_3ds_config",
+      "by": "tier1-atlas"
+     },
+     {
+      "id": "e6d20eb5-0036-429e-8194-100f45be099a",
+      "score": 0.178,
+      "check": "check_tax_code_mapping",
+      "by": "tier1-nova"
+     },
+     {
+      "id": "9533f5e7-676f-4a15-a637-81a5e849c108",
+      "score": 0.164,
+      "check": "check_oauth_token_expiry",
+      "by": "tier1-atlas"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "kind": "memory_recall",
+    "detail": "recall fix e0ecac82 by tier1-nova (similarity 0.62)",
+    "tokens": 107,
+    "memory_id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c"
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_sso_idp_certificate -> confirmed",
+    "tokens": 20,
+    "check": "check_sso_idp_certificate",
+    "confirmed": true
+   },
+   {
+    "n": 5,
+    "kind": "fix",
+    "detail": "Upload the identity provider's new signing certificate in Settings > SSO and ask users to sign in again.",
+    "tokens": 26
+   },
+   {
+    "n": 6,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 186,
+  "minutes": 10,
+  "outcome": "resolved",
+  "resolved_by": "memory",
+  "reused_memory": {
+   "id": "e0ecac82-43e4-4ddc-b2f7-28c95dada88c",
+   "by": "tier1-nova",
+   "score": 0.62,
+   "approved_by": "agent-verified"
+  },
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "memory": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "conversation": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 33000
+  },
+  "wall_ms": 173.047803000145,
+  "issue": "I5",
+  "occurrence": 5
+ }
+]

@@ -1,0 +1,223 @@
+{
+ "generated": "2026-12-22 19:13:01",
+ "summary": {
+  "none": {
+   "all": {
+    "tickets": 40,
+    "resolved": 40,
+    "avg_steps": 11.2,
+    "avg_tokens": 319.5,
+    "avg_minutes": 34.1,
+    "escalations": 7,
+    "via_memory": 0,
+    "avg_wall_ms": 141.6
+   },
+   "first_time": {
+    "tickets": 9,
+    "resolved": 9,
+    "avg_steps": 11.56,
+    "avg_tokens": 330.0,
+    "avg_minutes": 37.2,
+    "escalations": 2,
+    "via_memory": 0,
+    "avg_wall_ms": 138.1
+   },
+   "repeat": {
+    "tickets": 31,
+    "resolved": 31,
+    "avg_steps": 11.1,
+    "avg_tokens": 316.5,
+    "avg_minutes": 33.2,
+    "escalations": 5,
+    "via_memory": 0,
+    "avg_wall_ms": 142.6
+   },
+   "repeat_reused_other_agents_fix": 0
+  },
+  "private": {
+   "all": {
+    "tickets": 40,
+    "resolved": 40,
+    "avg_steps": 8.95,
+    "avg_tokens": 250.8,
+    "avg_minutes": 21.0,
+    "escalations": 3,
+    "via_memory": 22,
+    "avg_wall_ms": 183.8
+   },
+   "first_time": {
+    "tickets": 9,
+    "resolved": 9,
+    "avg_steps": 12.56,
+    "avg_tokens": 333.1,
+    "avg_minutes": 37.1,
+    "escalations": 2,
+    "via_memory": 0,
+    "avg_wall_ms": 197.0
+   },
+   "repeat": {
+    "tickets": 31,
+    "resolved": 31,
+    "avg_steps": 7.9,
+    "avg_tokens": 226.9,
+    "avg_minutes": 16.4,
+    "escalations": 1,
+    "via_memory": 22,
+    "avg_wall_ms": 180.0
+   },
+   "repeat_reused_other_agents_fix": 0
+  },
+  "shared": {
+   "all": {
+    "tickets": 40,
+    "resolved": 40,
+    "avg_steps": 7.53,
+    "avg_tokens": 215.7,
+    "avg_minutes": 16.1,
+    "escalations": 2,
+    "via_memory": 31,
+    "avg_wall_ms": 176.6
+   },
+   "first_time": {
+    "tickets": 9,
+    "resolved": 9,
+    "avg_steps": 12.56,
+    "avg_tokens": 342.3,
+    "avg_minutes": 36.8,
+    "escalations": 2,
+    "via_memory": 0,
+    "avg_wall_ms": 201.5
+   },
+   "repeat": {
+    "tickets": 31,
+    "resolved": 31,
+    "avg_steps": 6.06,
+    "avg_tokens": 179.0,
+    "avg_minutes": 10.2,
+    "escalations": 0,
+    "via_memory": 31,
+    "avg_wall_ms": 169.4
+   },
+   "repeat_reused_other_agents_fix": 18
+  }
+ },
+ "meko": {
+  "none": {
+   "meko_datapack_metrics": {
+    "context_efficiency": {
+     "saved_pct": 94,
+     "tokens_saved": 1357000,
+     "tokens_sent": 83000
+    },
+    "context_relevance": {
+     "high": 0,
+     "low": 40,
+     "mid": 43,
+     "relevant_pct": 52
+    },
+    "context_size": {
+     "tokens": 38460,
+     "knowledge": {
+      "count": 36,
+      "tokens": 36000
+     },
+     "memories": {
+      "count": 0,
+      "tokens": 0
+     },
+     "conversations": {
+      "count": 40,
+      "tokens": 2460
+     }
+    },
+    "datapack_id": "f0bf6e82-b4ec-4cb2-b04d-e90763b622f0",
+    "datapack_name": "nevertwice-none-20261222191200",
+    "days": 90,
+    "searches": 40,
+    "used_default": false
+   },
+   "datapacks": {
+    "tier1-atlas": "f0bf6e82-b4ec-4cb2-b04d-e90763b622f0",
+    "tier1-nova": "f0bf6e82-b4ec-4cb2-b04d-e90763b622f0"
+   }
+  },
+  "private": {
+   "meko_datapack_metrics": {
+    "context_efficiency": {
+     "saved_pct": 90,
+     "tokens_saved": 645800,
+     "tokens_sent": 74200
+    },
+    "context_relevance": {
+     "high": 4,
+     "low": 110,
+     "mid": 43,
+     "relevant_pct": 30
+    },
+    "context_size": {
+     "tokens": 39246,
+     "knowledge": {
+      "count": 36,
+      "tokens": 36000
+     },
+     "memories": {
+      "count": 10,
+      "tokens": 2000
+     },
+     "conversations": {
+      "count": 20,
+      "tokens": 1246
+     }
+    },
+    "datapack_id": "fa338e4d-7d8d-446e-8d71-dd23edaecb36",
+    "datapack_name": "nevertwice-private-tier1-atlas-20261222191200",
+    "days": 90,
+    "searches": 20,
+    "used_default": false
+   },
+   "datapacks": {
+    "tier1-atlas": "fa338e4d-7d8d-446e-8d71-dd23edaecb36",
+    "tier1-nova": "60408e9d-fa59-4819-9db0-77e9d5c1149c"
+   }
+  },
+  "shared": {
+   "meko_datapack_metrics": {
+    "context_efficiency": {
+     "saved_pct": 89,
+     "tokens_saved": 1287400,
+     "tokens_sent": 152600
+    },
+    "context_relevance": {
+     "high": 17,
+     "low": 284,
+     "mid": 128,
+     "relevant_pct": 34
+    },
+    "context_size": {
+     "tokens": 47460,
+     "knowledge": {
+      "count": 45,
+      "tokens": 45000
+     },
+     "memories": {
+      "count": 0,
+      "tokens": 0
+     },
+     "conversations": {
+      "count": 40,
+      "tokens": 2460
+     }
+    },
+    "datapack_id": "507e5957-184f-4d94-a4c3-9df97ea5fb66",
+    "datapack_name": "nevertwice-shared-20261222191200",
+    "days": 90,
+    "searches": 40,
+    "used_default": false
+   },
+   "datapacks": {
+    "tier1-atlas": "507e5957-184f-4d94-a4c3-9df97ea5fb66",
+    "tier1-nova": "507e5957-184f-4d94-a4c3-9df97ea5fb66"
+   }
+  }
+ }
+}

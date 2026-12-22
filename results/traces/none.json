@@ -1,0 +1,4018 @@
+[
+ {
+  "ticket": "T01",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "A client in Ireland tried three different cards on our invoice and all were declined.",
+    "tokens": 22
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 2 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_gateway_status",
+    "tokens": 58
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_gateway_status -> not it",
+    "tokens": 20,
+    "check": "check_gateway_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_card_decline_codes",
+    "tokens": 63
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_card_decline_codes -> not it",
+    "tokens": 20,
+    "check": "check_card_decline_codes",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_3ds_config",
+    "tokens": 61
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_3ds_config -> confirmed",
+    "tokens": 20,
+    "check": "check_3ds_config",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Turn on 3-D Secure 2 challenges for EEA and UK cards, then resend the payment link.",
+    "tokens": 21
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 295,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 34000
+  },
+  "wall_ms": 132.63316400002623,
+  "issue": "I1",
+  "occurrence": 1
+ },
+ {
+  "ticket": "T02",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Our Indian customers on UPI AutoPay get failed debits on invoices above 15,000 rupees.",
+    "tokens": 22
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 1 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_gateway_status",
+    "tokens": 58
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_gateway_status -> not it",
+    "tokens": 20,
+    "check": "check_gateway_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_card_decline_codes",
+    "tokens": 63
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_card_decline_codes -> not it",
+    "tokens": 20,
+    "check": "check_card_decline_codes",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_3ds_config",
+    "tokens": 61
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_3ds_config -> not it",
+    "tokens": 20,
+    "check": "check_3ds_config",
+    "confirmed": false
+   },
+   {
+    "n": 9,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_currency_settings",
+    "tokens": 52
+   },
+   {
+    "n": 10,
+    "kind": "check",
+    "detail": "check_currency_settings -> not it",
+    "tokens": 20,
+    "check": "check_currency_settings",
+    "confirmed": false
+   },
+   {
+    "n": 11,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_webhook_delivery",
+    "tokens": 50
+   },
+   {
+    "n": 12,
+    "kind": "check",
+    "detail": "check_webhook_delivery -> not it",
+    "tokens": 20,
+    "check": "check_webhook_delivery",
+    "confirmed": false
+   },
+   {
+    "n": 13,
+    "kind": "escalate",
+    "detail": "runbook exhausted; escalated to senior support",
+    "tokens": 0
+   },
+   {
+    "n": 14,
+    "kind": "check",
+    "detail": "check_upi_mandate_cap -> confirmed",
+    "tokens": 20,
+    "check": "check_upi_mandate_cap",
+    "confirmed": true
+   },
+   {
+    "n": 15,
+    "kind": "fix",
+    "detail": "Send the payer a mandate re-authorisation link from Payments > Mandates with a higher cap, then retry the debit.",
+    "tokens": 28
+   },
+   {
+    "n": 16,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 464,
+  "minutes": 84,
+  "outcome": "resolved",
+  "resolved_by": "human",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 35000
+  },
+  "wall_ms": 147.2830759998942,
+  "issue": "I8",
+  "occurrence": 1
+ },
+ {
+  "ticket": "T03",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Xero sync is broken, new invoices from this month are not showing up in Xero.",
+    "tokens": 20
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 2 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_integration_status",
+    "tokens": 45
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_integration_status -> not it",
+    "tokens": 20,
+    "check": "check_integration_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_oauth_token_expiry",
+    "tokens": 69
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> confirmed",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": true
+   },
+   {
+    "n": 7,
+    "kind": "fix",
+    "detail": "Ask an admin to reauthorise Xero from Integrations > Accounting > Reconnect; queued invoices sync automatically after.",
+    "tokens": 30
+   },
+   {
+    "n": 8,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 214,
+  "minutes": 17,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 34000
+  },
+  "wall_ms": 131.77437900003497,
+  "issue": "I3",
+  "occurrence": 1
+ },
+ {
+  "ticket": "T04",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Invoices with the new 5% reduced tax rate are stuck with a sync error.",
+    "tokens": 18
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 1 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_integration_status",
+    "tokens": 45
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_integration_status -> not it",
+    "tokens": 20,
+    "check": "check_integration_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_oauth_token_expiry",
+    "tokens": 69
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> not it",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_chart_of_accounts_mapping",
+    "tokens": 52
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_chart_of_accounts_mapping -> not it",
+    "tokens": 20,
+    "check": "check_chart_of_accounts_mapping",
+    "confirmed": false
+   },
+   {
+    "n": 9,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_tax_code_mapping",
+    "tokens": 72
+   },
+   {
+    "n": 10,
+    "kind": "check",
+    "detail": "check_tax_code_mapping -> confirmed",
+    "tokens": 20,
+    "check": "check_tax_code_mapping",
+    "confirmed": true
+   },
+   {
+    "n": 11,
+    "kind": "fix",
+    "detail": "Map the new tax rate to the matching ledger tax code in Integrations > Accounting > Tax mapping, then retry the failed syncs.",
+    "tokens": 32
+   },
+   {
+    "n": 12,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 378,
+  "minutes": 29,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 35000
+  },
+  "wall_ms": 130.2636519999396,
+  "issue": "I4",
+  "occurrence": 1
+ },
+ {
+  "ticket": "T05",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Sync to Xero silently fails. Last successful sync was over sixty days ago.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 5 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_integration_status",
+    "tokens": 45
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_integration_status -> not it",
+    "tokens": 20,
+    "check": "check_integration_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_oauth_token_expiry",
+    "tokens": 69
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> confirmed",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": true
+   },
+   {
+    "n": 7,
+    "kind": "fix",
+    "detail": "Ask an admin to reauthorise Xero from Integrations > Accounting > Reconnect; queued invoices sync automatically after.",
+    "tokens": 30
+   },
+   {
+    "n": 8,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 213,
+  "minutes": 17,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 5000,
+   "knowledge_base": {
+    "tokens_sent": 5000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 31000
+  },
+  "wall_ms": 124.4863910001186,
+  "issue": "I3",
+  "occurrence": 2
+ },
+ {
+  "ticket": "T06",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Emails with invoices are not delivered to customers anymore. The activity log says sent.",
+    "tokens": 22
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 4 runbook chunks; runbook points to 'email'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'email' > check_email_bounce_list",
+    "tokens": 57
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_email_bounce_list -> not it",
+    "tokens": 20,
+    "check": "check_email_bounce_list",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'email' > check_spam_reputation",
+    "tokens": 45
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_spam_reputation -> not it",
+    "tokens": 20,
+    "check": "check_spam_reputation",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'email' > check_sender_domain_dns",
+    "tokens": 77
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_sender_domain_dns -> confirmed",
+    "tokens": 20,
+    "check": "check_sender_domain_dns",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Re-add the two DKIM CNAME records shown in Settings > Email domain at the new DNS provider, wait for verification, then resend.",
+    "tokens": 32
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 303,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 4000,
+   "knowledge_base": {
+    "tokens_sent": 4000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 32000
+  },
+  "wall_ms": 129.04334700010622,
+  "issue": "I2",
+  "occurrence": 1
+ },
+ {
+  "ticket": "T07",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Webhook events fail verification on our side, all of them, starting this week.",
+    "tokens": 20
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 1 runbook chunks; runbook points to 'webhooks'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_api_key_scope",
+    "tokens": 36
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_api_key_scope -> not it",
+    "tokens": 20,
+    "check": "check_api_key_scope",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_rate_limit_429",
+    "tokens": 40
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_rate_limit_429 -> not it",
+    "tokens": 20,
+    "check": "check_rate_limit_429",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_webhook_endpoint_tls",
+    "tokens": 43
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_webhook_endpoint_tls -> not it",
+    "tokens": 20,
+    "check": "check_webhook_endpoint_tls",
+    "confirmed": false
+   },
+   {
+    "n": 9,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_webhook_signature_secret",
+    "tokens": 77
+   },
+   {
+    "n": 10,
+    "kind": "check",
+    "detail": "check_webhook_signature_secret -> confirmed",
+    "tokens": 20,
+    "check": "check_webhook_signature_secret",
+    "confirmed": true
+   },
+   {
+    "n": 11,
+    "kind": "fix",
+    "detail": "Ask the customer to update their receiver to the current signing secret, then replay the rejected events.",
+    "tokens": 27
+   },
+   {
+    "n": 12,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 333,
+  "minutes": 29,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 35000
+  },
+  "wall_ms": 128.91634499987958,
+  "issue": "I7",
+  "occurrence": 1
+ },
+ {
+  "ticket": "T08",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "SSO login broke for the whole company overnight. Password users are fine.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 1 runbook chunks; runbook points to 'login'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'login' > check_account_locked",
+    "tokens": 36
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_account_locked -> not it",
+    "tokens": 20,
+    "check": "check_account_locked",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'login' > check_password_reset_tokens",
+    "tokens": 34
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_password_reset_tokens -> not it",
+    "tokens": 20,
+    "check": "check_password_reset_tokens",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'login' > check_sso_idp_certificate",
+    "tokens": 80
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_sso_idp_certificate -> confirmed",
+    "tokens": 20,
+    "check": "check_sso_idp_certificate",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Upload the identity provider's new signing certificate in Settings > SSO and ask users to sign in again.",
+    "tokens": 26
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 265,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 35000
+  },
+  "wall_ms": 124.37700700002097,
+  "issue": "I5",
+  "occurrence": 1
+ },
+ {
+  "ticket": "T09",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Clients report our invoices go missing. We changed DNS host recently, could that matter?",
+    "tokens": 22
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 1 runbook chunks; runbook points to 'email'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'email' > check_email_bounce_list",
+    "tokens": 57
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_email_bounce_list -> not it",
+    "tokens": 20,
+    "check": "check_email_bounce_list",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'email' > check_spam_reputation",
+    "tokens": 45
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_spam_reputation -> not it",
+    "tokens": 20,
+    "check": "check_spam_reputation",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'email' > check_sender_domain_dns",
+    "tokens": 77
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_sender_domain_dns -> confirmed",
+    "tokens": 20,
+    "check": "check_sender_domain_dns",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Re-add the two DKIM CNAME records shown in Settings > Email domain at the new DNS provider, wait for verification, then resend.",
+    "tokens": 32
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 303,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 35000
+  },
+  "wall_ms": 139.20785699997396,
+  "issue": "I2",
+  "occurrence": 2
+ },
+ {
+  "ticket": "T10",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Invoices stopped syncing to Xero. We came back from a two month break and nothing goes across.",
+    "tokens": 24
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 1 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_integration_status",
+    "tokens": 45
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_integration_status -> not it",
+    "tokens": 20,
+    "check": "check_integration_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_oauth_token_expiry",
+    "tokens": 69
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> confirmed",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": true
+   },
+   {
+    "n": 7,
+    "kind": "fix",
+    "detail": "Ask an admin to reauthorise Xero from Integrations > Accounting > Reconnect; queued invoices sync automatically after.",
+    "tokens": 30
+   },
+   {
+    "n": 8,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 218,
+  "minutes": 17,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 35000
+  },
+  "wall_ms": 160.25225099997442,
+  "issue": "I3",
+  "occurrence": 3
+ },
+ {
+  "ticket": "T11",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "QuickBooks has two copies of each Ledgerly invoice since we set up a second workspace.",
+    "tokens": 22
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 2 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_integration_status",
+    "tokens": 45
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_integration_status -> not it",
+    "tokens": 20,
+    "check": "check_integration_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_oauth_token_expiry",
+    "tokens": 69
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> not it",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_chart_of_accounts_mapping",
+    "tokens": 52
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_chart_of_accounts_mapping -> not it",
+    "tokens": 20,
+    "check": "check_chart_of_accounts_mapping",
+    "confirmed": false
+   },
+   {
+    "n": 9,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_tax_code_mapping",
+    "tokens": 72
+   },
+   {
+    "n": 10,
+    "kind": "check",
+    "detail": "check_tax_code_mapping -> not it",
+    "tokens": 20,
+    "check": "check_tax_code_mapping",
+    "confirmed": false
+   },
+   {
+    "n": 11,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_sync_queue_backlog",
+    "tokens": 49
+   },
+   {
+    "n": 12,
+    "kind": "check",
+    "detail": "check_sync_queue_backlog -> not it",
+    "tokens": 20,
+    "check": "check_sync_queue_backlog",
+    "confirmed": false
+   },
+   {
+    "n": 13,
+    "kind": "escalate",
+    "detail": "runbook exhausted; escalated to senior support",
+    "tokens": 0
+   },
+   {
+    "n": 14,
+    "kind": "check",
+    "detail": "check_duplicate_workspace_link -> confirmed",
+    "tokens": 20,
+    "check": "check_duplicate_workspace_link",
+    "confirmed": true
+   },
+   {
+    "n": 15,
+    "kind": "fix",
+    "detail": "Disconnect QuickBooks from the second workspace in Integrations > Accounting, then delete the duplicate invoices from QuickBooks with the duplicate report.",
+    "tokens": 39
+   },
+   {
+    "n": 16,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 478,
+  "minutes": 84,
+  "outcome": "resolved",
+  "resolved_by": "human",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 34000
+  },
+  "wall_ms": 155.85093400000005,
+  "issue": "I9",
+  "occurrence": 1
+ },
+ {
+  "ticket": "T12",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Our customers in Germany keep getting card declined when they pay invoices through the payment link.",
+    "tokens": 25
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 3 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_gateway_status",
+    "tokens": 58
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_gateway_status -> not it",
+    "tokens": 20,
+    "check": "check_gateway_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_card_decline_codes",
+    "tokens": 63
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_card_decline_codes -> not it",
+    "tokens": 20,
+    "check": "check_card_decline_codes",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_3ds_config",
+    "tokens": 61
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_3ds_config -> confirmed",
+    "tokens": 20,
+    "check": "check_3ds_config",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Turn on 3-D Secure 2 challenges for EEA and UK cards, then resend the payment link.",
+    "tokens": 21
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 298,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 3000,
+   "knowledge_base": {
+    "tokens_sent": 3000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 33000
+  },
+  "wall_ms": 163.58219700009613,
+  "issue": "I1",
+  "occurrence": 2
+ },
+ {
+  "ticket": "T13",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "PDF export broke right after our designer updated the company logo.",
+    "tokens": 17
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 2 runbook chunks; runbook points to 'pdf'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'pdf' > check_template_syntax",
+    "tokens": 38
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_template_syntax -> not it",
+    "tokens": 20,
+    "check": "check_template_syntax",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'pdf' > check_font_assets",
+    "tokens": 38
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_font_assets -> not it",
+    "tokens": 20,
+    "check": "check_font_assets",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'pdf' > check_logo_size",
+    "tokens": 56
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_logo_size -> confirmed",
+    "tokens": 20,
+    "check": "check_logo_size",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Replace the logo with a version under 2 MB (PNG or SVG), then regenerate the PDFs.",
+    "tokens": 21
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 240,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 34000
+  },
+  "wall_ms": 162.78159099988443,
+  "issue": "I6",
+  "occurrence": 1
+ },
+ {
+  "ticket": "T14",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "The Xero integration says connected but no invoices have synced for weeks.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 2 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_integration_status",
+    "tokens": 45
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_integration_status -> not it",
+    "tokens": 20,
+    "check": "check_integration_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_oauth_token_expiry",
+    "tokens": 69
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> confirmed",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": true
+   },
+   {
+    "n": 7,
+    "kind": "fix",
+    "detail": "Ask an admin to reauthorise Xero from Integrations > Accounting > Reconnect; queued invoices sync automatically after.",
+    "tokens": 30
+   },
+   {
+    "n": 8,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 213,
+  "minutes": 17,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 34000
+  },
+  "wall_ms": 141.74172399998497,
+  "issue": "I3",
+  "occurrence": 4
+ },
+ {
+  "ticket": "T15",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "We see duplicate invoices in QuickBooks for everything created this month.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 2 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_integration_status",
+    "tokens": 45
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_integration_status -> not it",
+    "tokens": 20,
+    "check": "check_integration_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_oauth_token_expiry",
+    "tokens": 69
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> not it",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_chart_of_accounts_mapping",
+    "tokens": 52
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_chart_of_accounts_mapping -> not it",
+    "tokens": 20,
+    "check": "check_chart_of_accounts_mapping",
+    "confirmed": false
+   },
+   {
+    "n": 9,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_tax_code_mapping",
+    "tokens": 72
+   },
+   {
+    "n": 10,
+    "kind": "check",
+    "detail": "check_tax_code_mapping -> not it",
+    "tokens": 20,
+    "check": "check_tax_code_mapping",
+    "confirmed": false
+   },
+   {
+    "n": 11,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_sync_queue_backlog",
+    "tokens": 49
+   },
+   {
+    "n": 12,
+    "kind": "check",
+    "detail": "check_sync_queue_backlog -> not it",
+    "tokens": 20,
+    "check": "check_sync_queue_backlog",
+    "confirmed": false
+   },
+   {
+    "n": 13,
+    "kind": "escalate",
+    "detail": "runbook exhausted; escalated to senior support",
+    "tokens": 0
+   },
+   {
+    "n": 14,
+    "kind": "check",
+    "detail": "check_duplicate_workspace_link -> confirmed",
+    "tokens": 20,
+    "check": "check_duplicate_workspace_link",
+    "confirmed": true
+   },
+   {
+    "n": 15,
+    "kind": "fix",
+    "detail": "Disconnect QuickBooks from the second workspace in Integrations > Accounting, then delete the duplicate invoices from QuickBooks with the duplicate report.",
+    "tokens": 39
+   },
+   {
+    "n": 16,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 475,
+  "minutes": 84,
+  "outcome": "resolved",
+  "resolved_by": "human",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 34000
+  },
+  "wall_ms": 151.11510299993824,
+  "issue": "I9",
+  "occurrence": 2
+ },
+ {
+  "ticket": "T16",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "QuickBooks rejects some invoices since we created a new tax rate for services.",
+    "tokens": 20
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 1 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_integration_status",
+    "tokens": 45
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_integration_status -> not it",
+    "tokens": 20,
+    "check": "check_integration_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_oauth_token_expiry",
+    "tokens": 69
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> not it",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_chart_of_accounts_mapping",
+    "tokens": 52
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_chart_of_accounts_mapping -> not it",
+    "tokens": 20,
+    "check": "check_chart_of_accounts_mapping",
+    "confirmed": false
+   },
+   {
+    "n": 9,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_tax_code_mapping",
+    "tokens": 72
+   },
+   {
+    "n": 10,
+    "kind": "check",
+    "detail": "check_tax_code_mapping -> confirmed",
+    "tokens": 20,
+    "check": "check_tax_code_mapping",
+    "confirmed": true
+   },
+   {
+    "n": 11,
+    "kind": "fix",
+    "detail": "Map the new tax rate to the matching ledger tax code in Integrations > Accounting > Tax mapping, then retry the failed syncs.",
+    "tokens": 32
+   },
+   {
+    "n": 12,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 380,
+  "minutes": 29,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 35000
+  },
+  "wall_ms": 148.21466700004748,
+  "issue": "I4",
+  "occurrence": 2
+ },
+ {
+  "ticket": "T17",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "We get 'signature validation failed' when logging in through Microsoft Entra.",
+    "tokens": 20
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 1 runbook chunks; runbook points to 'login'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'login' > check_account_locked",
+    "tokens": 36
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_account_locked -> not it",
+    "tokens": 20,
+    "check": "check_account_locked",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'login' > check_password_reset_tokens",
+    "tokens": 34
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_password_reset_tokens -> not it",
+    "tokens": 20,
+    "check": "check_password_reset_tokens",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'login' > check_sso_idp_certificate",
+    "tokens": 80
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_sso_idp_certificate -> confirmed",
+    "tokens": 20,
+    "check": "check_sso_idp_certificate",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Upload the identity provider's new signing certificate in Settings > SSO and ask users to sign in again.",
+    "tokens": 26
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 266,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 35000
+  },
+  "wall_ms": 129.33457900021494,
+  "issue": "I5",
+  "occurrence": 2
+ },
+ {
+  "ticket": "T18",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "invoice.paid webhooks are all failing HMAC checks in our backend now.",
+    "tokens": 18
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 5 runbook chunks; runbook points to 'webhooks'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_api_key_scope",
+    "tokens": 36
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_api_key_scope -> not it",
+    "tokens": 20,
+    "check": "check_api_key_scope",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_rate_limit_429",
+    "tokens": 40
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_rate_limit_429 -> not it",
+    "tokens": 20,
+    "check": "check_rate_limit_429",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_webhook_endpoint_tls",
+    "tokens": 43
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_webhook_endpoint_tls -> not it",
+    "tokens": 20,
+    "check": "check_webhook_endpoint_tls",
+    "confirmed": false
+   },
+   {
+    "n": 9,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_webhook_signature_secret",
+    "tokens": 77
+   },
+   {
+    "n": 10,
+    "kind": "check",
+    "detail": "check_webhook_signature_secret -> confirmed",
+    "tokens": 20,
+    "check": "check_webhook_signature_secret",
+    "confirmed": true
+   },
+   {
+    "n": 11,
+    "kind": "fix",
+    "detail": "Ask the customer to update their receiver to the current signing secret, then replay the rejected events.",
+    "tokens": 27
+   },
+   {
+    "n": 12,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 331,
+  "minutes": 29,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 5000,
+   "knowledge_base": {
+    "tokens_sent": 5000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 31000
+  },
+  "wall_ms": 126.4029589999609,
+  "issue": "I7",
+  "occurrence": 2
+ },
+ {
+  "ticket": "T19",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "The invoice preview is blank and the PDF export times out for every invoice.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 6 runbook chunks; runbook points to 'pdf'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'pdf' > check_template_syntax",
+    "tokens": 38
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_template_syntax -> not it",
+    "tokens": 20,
+    "check": "check_template_syntax",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'pdf' > check_font_assets",
+    "tokens": 38
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_font_assets -> not it",
+    "tokens": 20,
+    "check": "check_font_assets",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'pdf' > check_logo_size",
+    "tokens": 56
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_logo_size -> confirmed",
+    "tokens": 20,
+    "check": "check_logo_size",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Replace the logo with a version under 2 MB (PNG or SVG), then regenerate the PDFs.",
+    "tokens": 21
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 242,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 6000,
+   "knowledge_base": {
+    "tokens_sent": 6000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 30000
+  },
+  "wall_ms": 159.55498299990722,
+  "issue": "I6",
+  "occurrence": 2
+ },
+ {
+  "ticket": "T20",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Our Okta SSO stopped working for every user at the same time.",
+    "tokens": 16
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 1 runbook chunks; runbook points to 'login'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'login' > check_account_locked",
+    "tokens": 36
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_account_locked -> not it",
+    "tokens": 20,
+    "check": "check_account_locked",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'login' > check_password_reset_tokens",
+    "tokens": 34
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_password_reset_tokens -> not it",
+    "tokens": 20,
+    "check": "check_password_reset_tokens",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'login' > check_sso_idp_certificate",
+    "tokens": 80
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_sso_idp_certificate -> confirmed",
+    "tokens": 20,
+    "check": "check_sso_idp_certificate",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Upload the identity provider's new signing certificate in Settings > SSO and ask users to sign in again.",
+    "tokens": 26
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 262,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 35000
+  },
+  "wall_ms": 139.06193100001474,
+  "issue": "I5",
+  "occurrence": 3
+ },
+ {
+  "ticket": "T21",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Only invoices with our new VAT rate fail to reach Xero, the rest sync fine.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 2 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_integration_status",
+    "tokens": 45
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_integration_status -> not it",
+    "tokens": 20,
+    "check": "check_integration_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_oauth_token_expiry",
+    "tokens": 69
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> not it",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_chart_of_accounts_mapping",
+    "tokens": 52
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_chart_of_accounts_mapping -> not it",
+    "tokens": 20,
+    "check": "check_chart_of_accounts_mapping",
+    "confirmed": false
+   },
+   {
+    "n": 9,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_tax_code_mapping",
+    "tokens": 72
+   },
+   {
+    "n": 10,
+    "kind": "check",
+    "detail": "check_tax_code_mapping -> confirmed",
+    "tokens": 20,
+    "check": "check_tax_code_mapping",
+    "confirmed": true
+   },
+   {
+    "n": 11,
+    "kind": "fix",
+    "detail": "Map the new tax rate to the matching ledger tax code in Integrations > Accounting > Tax mapping, then retry the failed syncs.",
+    "tokens": 32
+   },
+   {
+    "n": 12,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 379,
+  "minutes": 29,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 34000
+  },
+  "wall_ms": 159.58137100005843,
+  "issue": "I4",
+  "occurrence": 3
+ },
+ {
+  "ticket": "T22",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Our integration stopped processing webhooks, logs say signature mismatch.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 1 runbook chunks; runbook points to 'webhooks'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_api_key_scope",
+    "tokens": 36
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_api_key_scope -> not it",
+    "tokens": 20,
+    "check": "check_api_key_scope",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_rate_limit_429",
+    "tokens": 40
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_rate_limit_429 -> not it",
+    "tokens": 20,
+    "check": "check_rate_limit_429",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_webhook_endpoint_tls",
+    "tokens": 43
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_webhook_endpoint_tls -> not it",
+    "tokens": 20,
+    "check": "check_webhook_endpoint_tls",
+    "confirmed": false
+   },
+   {
+    "n": 9,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_webhook_signature_secret",
+    "tokens": 77
+   },
+   {
+    "n": 10,
+    "kind": "check",
+    "detail": "check_webhook_signature_secret -> confirmed",
+    "tokens": 20,
+    "check": "check_webhook_signature_secret",
+    "confirmed": true
+   },
+   {
+    "n": 11,
+    "kind": "fix",
+    "detail": "Ask the customer to update their receiver to the current signing secret, then replay the rejected events.",
+    "tokens": 27
+   },
+   {
+    "n": 12,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 332,
+  "minutes": 29,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 35000
+  },
+  "wall_ms": 130.090895000194,
+  "issue": "I7",
+  "occurrence": 3
+ },
+ {
+  "ticket": "T23",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Invoice emails from billing@ourfirm.com stopped arriving last week. Clients say nothing came.",
+    "tokens": 24
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 1 runbook chunks; runbook points to 'email'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'email' > check_email_bounce_list",
+    "tokens": 57
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_email_bounce_list -> not it",
+    "tokens": 20,
+    "check": "check_email_bounce_list",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'email' > check_spam_reputation",
+    "tokens": 45
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_spam_reputation -> not it",
+    "tokens": 20,
+    "check": "check_spam_reputation",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'email' > check_sender_domain_dns",
+    "tokens": 77
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_sender_domain_dns -> confirmed",
+    "tokens": 20,
+    "check": "check_sender_domain_dns",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Re-add the two DKIM CNAME records shown in Settings > Email domain at the new DNS provider, wait for verification, then resend.",
+    "tokens": 32
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 305,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 35000
+  },
+  "wall_ms": 130.15940900004352,
+  "issue": "I2",
+  "occurrence": 3
+ },
+ {
+  "ticket": "T24",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Download PDF spins forever and then errors. It started after our rebrand.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 2 runbook chunks; runbook points to 'pdf'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'pdf' > check_template_syntax",
+    "tokens": 38
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_template_syntax -> not it",
+    "tokens": 20,
+    "check": "check_template_syntax",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'pdf' > check_font_assets",
+    "tokens": 38
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_font_assets -> not it",
+    "tokens": 20,
+    "check": "check_font_assets",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'pdf' > check_logo_size",
+    "tokens": 56
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_logo_size -> confirmed",
+    "tokens": 20,
+    "check": "check_logo_size",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Replace the logo with a version under 2 MB (PNG or SVG), then regenerate the PDFs.",
+    "tokens": 21
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 242,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 34000
+  },
+  "wall_ms": 146.49967599984848,
+  "issue": "I6",
+  "occurrence": 3
+ },
+ {
+  "ticket": "T25",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Every invoice shows up twice in QuickBooks. Our books are doubled.",
+    "tokens": 17
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 2 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_integration_status",
+    "tokens": 45
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_integration_status -> not it",
+    "tokens": 20,
+    "check": "check_integration_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_oauth_token_expiry",
+    "tokens": 69
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> not it",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_chart_of_accounts_mapping",
+    "tokens": 52
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_chart_of_accounts_mapping -> not it",
+    "tokens": 20,
+    "check": "check_chart_of_accounts_mapping",
+    "confirmed": false
+   },
+   {
+    "n": 9,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_tax_code_mapping",
+    "tokens": 72
+   },
+   {
+    "n": 10,
+    "kind": "check",
+    "detail": "check_tax_code_mapping -> not it",
+    "tokens": 20,
+    "check": "check_tax_code_mapping",
+    "confirmed": false
+   },
+   {
+    "n": 11,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_sync_queue_backlog",
+    "tokens": 49
+   },
+   {
+    "n": 12,
+    "kind": "check",
+    "detail": "check_sync_queue_backlog -> not it",
+    "tokens": 20,
+    "check": "check_sync_queue_backlog",
+    "confirmed": false
+   },
+   {
+    "n": 13,
+    "kind": "escalate",
+    "detail": "runbook exhausted; escalated to senior support",
+    "tokens": 0
+   },
+   {
+    "n": 14,
+    "kind": "check",
+    "detail": "check_duplicate_workspace_link -> confirmed",
+    "tokens": 20,
+    "check": "check_duplicate_workspace_link",
+    "confirmed": true
+   },
+   {
+    "n": 15,
+    "kind": "fix",
+    "detail": "Disconnect QuickBooks from the second workspace in Integrations > Accounting, then delete the duplicate invoices from QuickBooks with the duplicate report.",
+    "tokens": 39
+   },
+   {
+    "n": 16,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 473,
+  "minutes": 84,
+  "outcome": "resolved",
+  "resolved_by": "human",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 34000
+  },
+  "wall_ms": 150.79040799992072,
+  "issue": "I9",
+  "occurrence": 3
+ },
+ {
+  "ticket": "T26",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Our accountant says Ledgerly invoices haven't appeared in Xero since October.",
+    "tokens": 20
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 2 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_integration_status",
+    "tokens": 45
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_integration_status -> not it",
+    "tokens": 20,
+    "check": "check_integration_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_oauth_token_expiry",
+    "tokens": 69
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> confirmed",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": true
+   },
+   {
+    "n": 7,
+    "kind": "fix",
+    "detail": "Ask an admin to reauthorise Xero from Integrations > Accounting > Reconnect; queued invoices sync automatically after.",
+    "tokens": 30
+   },
+   {
+    "n": 8,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 214,
+  "minutes": 17,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 34000
+  },
+  "wall_ms": 143.4525399999984,
+  "issue": "I3",
+  "occurrence": 5
+ },
+ {
+  "ticket": "T27",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Card payments from European customers fail with 'authentication required'. What changed?",
+    "tokens": 22
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 1 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_gateway_status",
+    "tokens": 58
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_gateway_status -> not it",
+    "tokens": 20,
+    "check": "check_gateway_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_card_decline_codes",
+    "tokens": 63
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_card_decline_codes -> not it",
+    "tokens": 20,
+    "check": "check_card_decline_codes",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_3ds_config",
+    "tokens": 61
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_3ds_config -> confirmed",
+    "tokens": 20,
+    "check": "check_3ds_config",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Turn on 3-D Secure 2 challenges for EEA and UK cards, then resend the payment link.",
+    "tokens": 21
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 295,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 35000
+  },
+  "wall_ms": 126.35822899983395,
+  "issue": "I1",
+  "occurrence": 3
+ },
+ {
+  "ticket": "T28",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Since Monday, every payment from French clients fails at the card step. US cards work fine.",
+    "tokens": 23
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 2 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_gateway_status",
+    "tokens": 58
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_gateway_status -> not it",
+    "tokens": 20,
+    "check": "check_gateway_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_card_decline_codes",
+    "tokens": 63
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_card_decline_codes -> not it",
+    "tokens": 20,
+    "check": "check_card_decline_codes",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_3ds_config",
+    "tokens": 61
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_3ds_config -> confirmed",
+    "tokens": 20,
+    "check": "check_3ds_config",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Turn on 3-D Secure 2 challenges for EEA and UK cards, then resend the payment link.",
+    "tokens": 21
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 296,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 34000
+  },
+  "wall_ms": 141.65982400004395,
+  "issue": "I1",
+  "occurrence": 4
+ },
+ {
+  "ticket": "T29",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "UPI AutoPay debits fail for our bigger retainer invoices in India. Small ones go through.",
+    "tokens": 23
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 2 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_gateway_status",
+    "tokens": 58
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_gateway_status -> not it",
+    "tokens": 20,
+    "check": "check_gateway_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_card_decline_codes",
+    "tokens": 63
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_card_decline_codes -> not it",
+    "tokens": 20,
+    "check": "check_card_decline_codes",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_3ds_config",
+    "tokens": 61
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_3ds_config -> not it",
+    "tokens": 20,
+    "check": "check_3ds_config",
+    "confirmed": false
+   },
+   {
+    "n": 9,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_currency_settings",
+    "tokens": 52
+   },
+   {
+    "n": 10,
+    "kind": "check",
+    "detail": "check_currency_settings -> not it",
+    "tokens": 20,
+    "check": "check_currency_settings",
+    "confirmed": false
+   },
+   {
+    "n": 11,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_webhook_delivery",
+    "tokens": 50
+   },
+   {
+    "n": 12,
+    "kind": "check",
+    "detail": "check_webhook_delivery -> not it",
+    "tokens": 20,
+    "check": "check_webhook_delivery",
+    "confirmed": false
+   },
+   {
+    "n": 13,
+    "kind": "escalate",
+    "detail": "runbook exhausted; escalated to senior support",
+    "tokens": 0
+   },
+   {
+    "n": 14,
+    "kind": "check",
+    "detail": "check_upi_mandate_cap -> confirmed",
+    "tokens": 20,
+    "check": "check_upi_mandate_cap",
+    "confirmed": true
+   },
+   {
+    "n": 15,
+    "kind": "fix",
+    "detail": "Send the payer a mandate re-authorisation link from Payments > Mandates with a higher cap, then retry the debit.",
+    "tokens": 28
+   },
+   {
+    "n": 16,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 465,
+  "minutes": 84,
+  "outcome": "resolved",
+  "resolved_by": "human",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 34000
+  },
+  "wall_ms": 149.21199100012927,
+  "issue": "I8",
+  "occurrence": 2
+ },
+ {
+  "ticket": "T30",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "After we added the new 18% GST rate, invoices using it fail to sync to QuickBooks.",
+    "tokens": 21
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 2 runbook chunks; runbook points to 'accounting'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_integration_status",
+    "tokens": 45
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_integration_status -> not it",
+    "tokens": 20,
+    "check": "check_integration_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_oauth_token_expiry",
+    "tokens": 69
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_oauth_token_expiry -> not it",
+    "tokens": 20,
+    "check": "check_oauth_token_expiry",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_chart_of_accounts_mapping",
+    "tokens": 52
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_chart_of_accounts_mapping -> not it",
+    "tokens": 20,
+    "check": "check_chart_of_accounts_mapping",
+    "confirmed": false
+   },
+   {
+    "n": 9,
+    "kind": "kb_read",
+    "detail": "runbook 'accounting' > check_tax_code_mapping",
+    "tokens": 72
+   },
+   {
+    "n": 10,
+    "kind": "check",
+    "detail": "check_tax_code_mapping -> confirmed",
+    "tokens": 20,
+    "check": "check_tax_code_mapping",
+    "confirmed": true
+   },
+   {
+    "n": 11,
+    "kind": "fix",
+    "detail": "Map the new tax rate to the matching ledger tax code in Integrations > Accounting > Tax mapping, then retry the failed syncs.",
+    "tokens": 32
+   },
+   {
+    "n": 12,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 381,
+  "minutes": 29,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 34000
+  },
+  "wall_ms": 145.85048600019945,
+  "issue": "I4",
+  "occurrence": 4
+ },
+ {
+  "ticket": "T31",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Our server rejects every Ledgerly webhook with an invalid signature error since yesterday.",
+    "tokens": 23
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 1 runbook chunks; runbook points to 'webhooks'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_api_key_scope",
+    "tokens": 36
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_api_key_scope -> not it",
+    "tokens": 20,
+    "check": "check_api_key_scope",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_rate_limit_429",
+    "tokens": 40
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_rate_limit_429 -> not it",
+    "tokens": 20,
+    "check": "check_rate_limit_429",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_webhook_endpoint_tls",
+    "tokens": 43
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_webhook_endpoint_tls -> not it",
+    "tokens": 20,
+    "check": "check_webhook_endpoint_tls",
+    "confirmed": false
+   },
+   {
+    "n": 9,
+    "kind": "kb_read",
+    "detail": "runbook 'webhooks' > check_webhook_signature_secret",
+    "tokens": 77
+   },
+   {
+    "n": 10,
+    "kind": "check",
+    "detail": "check_webhook_signature_secret -> confirmed",
+    "tokens": 20,
+    "check": "check_webhook_signature_secret",
+    "confirmed": true
+   },
+   {
+    "n": 11,
+    "kind": "fix",
+    "detail": "Ask the customer to update their receiver to the current signing secret, then replay the rejected events.",
+    "tokens": 27
+   },
+   {
+    "n": 12,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 336,
+  "minutes": 29,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 35000
+  },
+  "wall_ms": 139.955941999915,
+  "issue": "I7",
+  "occurrence": 4
+ },
+ {
+  "ticket": "T32",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "UPI mandate payments keep failing for the annual plan invoice but monthly works.",
+    "tokens": 20
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 1 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_gateway_status",
+    "tokens": 58
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_gateway_status -> not it",
+    "tokens": 20,
+    "check": "check_gateway_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_card_decline_codes",
+    "tokens": 63
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_card_decline_codes -> not it",
+    "tokens": 20,
+    "check": "check_card_decline_codes",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_3ds_config",
+    "tokens": 61
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_3ds_config -> not it",
+    "tokens": 20,
+    "check": "check_3ds_config",
+    "confirmed": false
+   },
+   {
+    "n": 9,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_currency_settings",
+    "tokens": 52
+   },
+   {
+    "n": 10,
+    "kind": "check",
+    "detail": "check_currency_settings -> not it",
+    "tokens": 20,
+    "check": "check_currency_settings",
+    "confirmed": false
+   },
+   {
+    "n": 11,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_webhook_delivery",
+    "tokens": 50
+   },
+   {
+    "n": 12,
+    "kind": "check",
+    "detail": "check_webhook_delivery -> not it",
+    "tokens": 20,
+    "check": "check_webhook_delivery",
+    "confirmed": false
+   },
+   {
+    "n": 13,
+    "kind": "escalate",
+    "detail": "runbook exhausted; escalated to senior support",
+    "tokens": 0
+   },
+   {
+    "n": 14,
+    "kind": "check",
+    "detail": "check_upi_mandate_cap -> confirmed",
+    "tokens": 20,
+    "check": "check_upi_mandate_cap",
+    "confirmed": true
+   },
+   {
+    "n": 15,
+    "kind": "fix",
+    "detail": "Send the payer a mandate re-authorisation link from Payments > Mandates with a higher cap, then retry the debit.",
+    "tokens": 28
+   },
+   {
+    "n": 16,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 462,
+  "minutes": 84,
+  "outcome": "resolved",
+  "resolved_by": "human",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 35000
+  },
+  "wall_ms": 135.93809200006035,
+  "issue": "I8",
+  "occurrence": 3
+ },
+ {
+  "ticket": "T33",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "All staff are locked out via single sign-on since today. We changed nothing.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 5 runbook chunks; runbook points to 'login'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'login' > check_account_locked",
+    "tokens": 36
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_account_locked -> not it",
+    "tokens": 20,
+    "check": "check_account_locked",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'login' > check_password_reset_tokens",
+    "tokens": 34
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_password_reset_tokens -> not it",
+    "tokens": 20,
+    "check": "check_password_reset_tokens",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'login' > check_sso_idp_certificate",
+    "tokens": 80
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_sso_idp_certificate -> confirmed",
+    "tokens": 20,
+    "check": "check_sso_idp_certificate",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Upload the identity provider's new signing certificate in Settings > SSO and ask users to sign in again.",
+    "tokens": 26
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 265,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 5000,
+   "knowledge_base": {
+    "tokens_sent": 5000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 31000
+  },
+  "wall_ms": 125.36905199999637,
+  "issue": "I5",
+  "occurrence": 4
+ },
+ {
+  "ticket": "T34",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "None of our clients are receiving invoice emails since we moved our domain to Cloudflare.",
+    "tokens": 23
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 2 runbook chunks; runbook points to 'email'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'email' > check_email_bounce_list",
+    "tokens": 57
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_email_bounce_list -> not it",
+    "tokens": 20,
+    "check": "check_email_bounce_list",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'email' > check_spam_reputation",
+    "tokens": 45
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_spam_reputation -> not it",
+    "tokens": 20,
+    "check": "check_spam_reputation",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'email' > check_sender_domain_dns",
+    "tokens": 77
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_sender_domain_dns -> confirmed",
+    "tokens": 20,
+    "check": "check_sender_domain_dns",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Re-add the two DKIM CNAME records shown in Settings > Email domain at the new DNS provider, wait for verification, then resend.",
+    "tokens": 32
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 304,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 34000
+  },
+  "wall_ms": 154.10633099986626,
+  "issue": "I2",
+  "occurrence": 4
+ },
+ {
+  "ticket": "T35",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Recurring UPI payments fail for one client since their invoice amount went up.",
+    "tokens": 20
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 3 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_gateway_status",
+    "tokens": 58
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_gateway_status -> not it",
+    "tokens": 20,
+    "check": "check_gateway_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_card_decline_codes",
+    "tokens": 63
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_card_decline_codes -> not it",
+    "tokens": 20,
+    "check": "check_card_decline_codes",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_3ds_config",
+    "tokens": 61
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_3ds_config -> not it",
+    "tokens": 20,
+    "check": "check_3ds_config",
+    "confirmed": false
+   },
+   {
+    "n": 9,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_currency_settings",
+    "tokens": 52
+   },
+   {
+    "n": 10,
+    "kind": "check",
+    "detail": "check_currency_settings -> not it",
+    "tokens": 20,
+    "check": "check_currency_settings",
+    "confirmed": false
+   },
+   {
+    "n": 11,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_webhook_delivery",
+    "tokens": 50
+   },
+   {
+    "n": 12,
+    "kind": "check",
+    "detail": "check_webhook_delivery -> not it",
+    "tokens": 20,
+    "check": "check_webhook_delivery",
+    "confirmed": false
+   },
+   {
+    "n": 13,
+    "kind": "escalate",
+    "detail": "runbook exhausted; escalated to senior support",
+    "tokens": 0
+   },
+   {
+    "n": 14,
+    "kind": "check",
+    "detail": "check_upi_mandate_cap -> confirmed",
+    "tokens": 20,
+    "check": "check_upi_mandate_cap",
+    "confirmed": true
+   },
+   {
+    "n": 15,
+    "kind": "fix",
+    "detail": "Send the payer a mandate re-authorisation link from Payments > Mandates with a higher cap, then retry the debit.",
+    "tokens": 28
+   },
+   {
+    "n": 16,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 462,
+  "minutes": 84,
+  "outcome": "resolved",
+  "resolved_by": "human",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 3000,
+   "knowledge_base": {
+    "tokens_sent": 3000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 33000
+  },
+  "wall_ms": 161.30191399997784,
+  "issue": "I8",
+  "occurrence": 4
+ },
+ {
+  "ticket": "T36",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Payments from the Netherlands and Spain are all failing. The money never arrives.",
+    "tokens": 21
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 5 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_gateway_status",
+    "tokens": 58
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_gateway_status -> not it",
+    "tokens": 20,
+    "check": "check_gateway_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_card_decline_codes",
+    "tokens": 63
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_card_decline_codes -> not it",
+    "tokens": 20,
+    "check": "check_card_decline_codes",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_3ds_config",
+    "tokens": 61
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_3ds_config -> confirmed",
+    "tokens": 20,
+    "check": "check_3ds_config",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Turn on 3-D Secure 2 challenges for EEA and UK cards, then resend the payment link.",
+    "tokens": 21
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 294,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 5000,
+   "knowledge_base": {
+    "tokens_sent": 5000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 31000
+  },
+  "wall_ms": 145.3936060001979,
+  "issue": "I1",
+  "occurrence": 5
+ },
+ {
+  "ticket": "T37",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "UK clients say the pay button rejects their Visa cards. Our American clients have no issue.",
+    "tokens": 23
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 1 runbook chunks; runbook points to 'payments'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_gateway_status",
+    "tokens": 58
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_gateway_status -> not it",
+    "tokens": 20,
+    "check": "check_gateway_status",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_card_decline_codes",
+    "tokens": 63
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_card_decline_codes -> not it",
+    "tokens": 20,
+    "check": "check_card_decline_codes",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'payments' > check_3ds_config",
+    "tokens": 61
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_3ds_config -> confirmed",
+    "tokens": 20,
+    "check": "check_3ds_config",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Turn on 3-D Secure 2 challenges for EEA and UK cards, then resend the payment link.",
+    "tokens": 21
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 296,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 35000
+  },
+  "wall_ms": 139.27604500008783,
+  "issue": "I1",
+  "occurrence": 6
+ },
+ {
+  "ticket": "T38",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Invoice PDFs won't generate since we uploaded our new brand logo.",
+    "tokens": 17
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 1 runbook chunks; runbook points to 'pdf'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'pdf' > check_template_syntax",
+    "tokens": 38
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_template_syntax -> not it",
+    "tokens": 20,
+    "check": "check_template_syntax",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'pdf' > check_font_assets",
+    "tokens": 38
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_font_assets -> not it",
+    "tokens": 20,
+    "check": "check_font_assets",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'pdf' > check_logo_size",
+    "tokens": 56
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_logo_size -> confirmed",
+    "tokens": 20,
+    "check": "check_logo_size",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Replace the logo with a version under 2 MB (PNG or SVG), then regenerate the PDFs.",
+    "tokens": 21
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 240,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 35000
+  },
+  "wall_ms": 151.1557599999378,
+  "issue": "I6",
+  "occurrence": 4
+ },
+ {
+  "ticket": "T39",
+  "agent": "tier1-atlas",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Our invoice notifications aren't reaching anyone, even our own test inbox.",
+    "tokens": 19
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 2 runbook chunks; runbook points to 'email'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'email' > check_email_bounce_list",
+    "tokens": 57
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_email_bounce_list -> not it",
+    "tokens": 20,
+    "check": "check_email_bounce_list",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'email' > check_spam_reputation",
+    "tokens": 45
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_spam_reputation -> not it",
+    "tokens": 20,
+    "check": "check_spam_reputation",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'email' > check_sender_domain_dns",
+    "tokens": 77
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_sender_domain_dns -> confirmed",
+    "tokens": 20,
+    "check": "check_sender_domain_dns",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Re-add the two DKIM CNAME records shown in Settings > Email domain at the new DNS provider, wait for verification, then resend.",
+    "tokens": 32
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 300,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 2000,
+   "knowledge_base": {
+    "tokens_sent": 2000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 34000
+  },
+  "wall_ms": 128.3014699999967,
+  "issue": "I2",
+  "occurrence": 5
+ },
+ {
+  "ticket": "T40",
+  "agent": "tier1-nova",
+  "arm": "none",
+  "steps": [
+   {
+    "n": 1,
+    "kind": "read_ticket",
+    "detail": "Nobody on our team can sign in with Okta this morning. It says the SAML response is invalid.",
+    "tokens": 23
+   },
+   {
+    "n": 2,
+    "kind": "context_search",
+    "detail": "0 verified fixes, 1 runbook chunks; runbook points to 'login'",
+    "tokens": 0,
+    "memories": []
+   },
+   {
+    "n": 3,
+    "kind": "kb_read",
+    "detail": "runbook 'login' > check_account_locked",
+    "tokens": 36
+   },
+   {
+    "n": 4,
+    "kind": "check",
+    "detail": "check_account_locked -> not it",
+    "tokens": 20,
+    "check": "check_account_locked",
+    "confirmed": false
+   },
+   {
+    "n": 5,
+    "kind": "kb_read",
+    "detail": "runbook 'login' > check_password_reset_tokens",
+    "tokens": 34
+   },
+   {
+    "n": 6,
+    "kind": "check",
+    "detail": "check_password_reset_tokens -> not it",
+    "tokens": 20,
+    "check": "check_password_reset_tokens",
+    "confirmed": false
+   },
+   {
+    "n": 7,
+    "kind": "kb_read",
+    "detail": "runbook 'login' > check_sso_idp_certificate",
+    "tokens": 80
+   },
+   {
+    "n": 8,
+    "kind": "check",
+    "detail": "check_sso_idp_certificate -> confirmed",
+    "tokens": 20,
+    "check": "check_sso_idp_certificate",
+    "confirmed": true
+   },
+   {
+    "n": 9,
+    "kind": "fix",
+    "detail": "Upload the identity provider's new signing certificate in Settings > SSO and ask users to sign in again.",
+    "tokens": 26
+   },
+   {
+    "n": 10,
+    "kind": "verify",
+    "detail": "customer confirms resolved",
+    "tokens": 10,
+    "verified": true
+   }
+  ],
+  "context_tokens": 269,
+  "minutes": 23,
+  "outcome": "resolved",
+  "resolved_by": "runbook",
+  "reused_memory": null,
+  "saved_memory": null,
+  "meko_token_savings": {
+   "total_tokens": 1000,
+   "knowledge_base": {
+    "tokens_sent": 1000,
+    "tokens_saved": 0
+   },
+   "tokens_saved": 35000
+  },
+  "wall_ms": 134.57662199994047,
+  "issue": "I5",
+  "occurrence": 5
+ }
+]

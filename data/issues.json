@@ -1,0 +1,49 @@
+{
+ "I1": {
+  "category": "payments",
+  "root_check": "check_3ds_config",
+  "cause": "3-D Secure 2 challenges are off, so EEA and UK cards are declined under SCA rules"
+ },
+ "I2": {
+  "category": "email",
+  "root_check": "check_sender_domain_dns",
+  "cause": "the DKIM CNAME records were lost when the customer moved DNS providers"
+ },
+ "I3": {
+  "category": "accounting",
+  "root_check": "check_oauth_token_expiry",
+  "cause": "the Xero refresh token expired after 60 days without a sync"
+ },
+ "I4": {
+  "category": "accounting",
+  "root_check": "check_tax_code_mapping",
+  "cause": "a newly added tax rate has no matching ledger tax code"
+ },
+ "I5": {
+  "category": "login",
+  "root_check": "check_sso_idp_certificate",
+  "cause": "the identity provider rotated its SAML signing certificate"
+ },
+ "I6": {
+  "category": "pdf",
+  "root_check": "check_logo_size",
+  "cause": "the brand logo is over 2 MB and times out the PDF renderer"
+ },
+ "I7": {
+  "category": "webhooks",
+  "root_check": "check_webhook_signature_secret",
+  "cause": "the signing secret was rolled and the receiver still verifies with the old one"
+ },
+ "I8": {
+  "category": "payments",
+  "root_check": "check_upi_mandate_cap",
+  "cause": "the UPI AutoPay mandate cap is lower than the invoice total",
+  "human_fix": "Send the payer a mandate re-authorisation link from Payments > Mandates with a higher cap, then retry the debit."
+ },
+ "I9": {
+  "category": "accounting",
+  "root_check": "check_duplicate_workspace_link",
+  "cause": "two Ledgerly workspaces are connected to the same QuickBooks company",
+  "human_fix": "Disconnect QuickBooks from the second workspace in Integrations > Accounting, then delete the duplicate invoices from QuickBooks with the duplicate report."
+ }
+}
