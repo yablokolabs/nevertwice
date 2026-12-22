@@ -18,11 +18,17 @@ On repeat tickets, shared memory cuts handle time by 69%, steps by 45% and conte
 
 First-time tickets cost the same in every setup (about 37 minutes). That's expected: memory can't help with something nobody has seen yet.
 
-- **Dashboard:** [yablokolabs.github.io/nevertwice](https://yablokolabs.github.io/nevertwice/) (`docs/index.html`): charts, the learning curve and four trace walkthroughs.
-- **Demo video (2.5 min):** [`docs/media/NeverTwice_demo.mp4`](docs/media/NeverTwice_demo.mp4)
+- **Dashboard:** [`docs/index.html`](docs/index.html) (open locally): charts, the learning curve and four trace walkthroughs.
+- **Demo video (2:51):** [`docs/media/NeverTwice_demo.mp4`](docs/media/NeverTwice_demo.mp4)
 - **Slides:** [`docs/media/NeverTwice_slides.pdf`](docs/media/NeverTwice_slides.pdf)
 
 ## How it works
+
+![NeverTwice architecture: two tier-1 agents share one local Meko datapack; one context_search per ticket over verified fixes and the runbook knowledge base; fixes are saved only after they verify](docs/media/architecture.png)
+
+<sub>Diagram drawn with [diagram-design](https://github.com/cathrynlavery/diagram-design) (MIT); source SVG: [`docs/media/architecture.svg`](docs/media/architecture.svg).</sub>
+
+Decision path for one ticket:
 
 ```
 ticket ──► context_search (memory + knowledge base + past conversations, one call)
