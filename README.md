@@ -4,7 +4,7 @@
 
 NeverTwice is a multi-agent support desk built on [Meko](https://github.com/yugabyte/meko), the context engine by YugabyteDB. Two tier-1 agents on different shifts share one Meko datapack. They search collective memory before solving, save only fixes that passed verification, learn from human escalations, and leave a trace for every decision.
 
-ContextCon: Remember Everything, Theme 2: **Never Solve It Twice** (agentic support).
+ContextCon: Remember Everything, Theme 8: **Do More With Fewer Tokens**. The task is a real multi-agent support desk (the Never Solve It Twice scenario). We measure a baseline, measure the same agents with Meko, and keep quality equal: 40/40 tickets resolved in every setup.
 
 ## Result: same 40 tickets, three setups
 

@@ -103,7 +103,7 @@ def main():
     d.text((120, 300), "NeverTwice", font=font(150, "Bold"), fill=FG)
     para(d, (124, 490), "Support agents that never solve the same problem twice.", 52, MUTED)
     para(d, (124, 600), "Two shifts. One shared Meko datapack. Every fix verified, remembered, reused and traced.", 40)
-    d.text((124, 800), "ContextCon: Remember Everything  ·  Theme 2: Never Solve It Twice", font=font(32, "SemiBold"), fill=PURPLE)
+    d.text((124, 800), "ContextCon: Remember Everything  ·  Theme 8: Do More With Fewer Tokens", font=font(32, "SemiBold"), fill=PURPLE)
     d.text((124, 850), "Santhosh Balasa  ·  Yabloko Labs", font=font(32), fill=MUTED)
     slides.append((im, 8))
 
@@ -158,6 +158,17 @@ def main():
         "Agents tier1-atlas and tier1-nova take turns. They never talk to each other directly.",
         "Agents can't see the answer key: they run diagnostic checks and learn if a check confirms the cause.",
         "Setups: no memory  ·  private memory per agent  ·  one shared Meko datapack.",
+    ], size=36)
+    slides.append((im, 14))
+
+    # 6a theme 8 framing
+    im, d = base("Do more with fewer tokens", "Theme 8")
+    bullets(d, (130, 290), [
+        "A real multi-agent task: two support shifts working 40 tickets with diagnostic checks.",
+        f"Baseline: runbook search only. {rep['none']['avg_tokens']:.0f} context tokens and {rep['none']['avg_steps']} steps per repeat ticket.",
+        f"With a shared Meko datapack: {rep['shared']['avg_tokens']:.0f} tokens and {rep['shared']['avg_steps']} steps per repeat ticket, {round(100*(1-rep['shared']['avg_tokens']/rep['none']['avg_tokens']))}% fewer tokens.",
+        "Quality held equal: 40/40 tickets resolved in every setup, every fix verified before it counts.",
+        f"Meko's own datapack_metrics: context_search sent {m['meko']['shared']['meko_datapack_metrics']['context_efficiency']['saved_pct']}% fewer tokens than sending the whole datapack.",
     ], size=36)
     slides.append((im, 14))
 
@@ -267,7 +278,7 @@ def main():
     seq = []
     for i, (_, secs) in enumerate(slides):
         seq.append((paths[i], secs))
-        if i == 4:
+        if i == 4:  # after the experiment slide
             seq += [(p, 0.8) for p in term_frames]
             seq.append((term_frames[-1], 4))
     lst = FR / "list.txt"

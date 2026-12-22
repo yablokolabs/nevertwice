@@ -114,7 +114,8 @@ code{{color:#c9f26b}} small{{color:#a9a9b8}} a{{color:#b9a7ff}} .legend span{{ma
 </style></head><body><main>
 <h1>NeverTwice</h1>
 <div class="sub">If one support agent fixed it yesterday, every agent knows it today. Two tier-1 agents on different shifts share one
-<b>Meko</b> datapack: they search before solving, save only verified fixes, learn from human escalations, and every reuse is traced.</div>
+<b>Meko</b> datapack: they search before solving, save only verified fixes, learn from human escalations, and every reuse is traced.<br>
+<small>ContextCon Theme 8, Do More With Fewer Tokens: same multi-agent task, baseline vs Meko, quality held at 40/40 resolved.</small></div>
 <div class="kpis">
 <div class="kpi"><b>{cut_min:.0f}%</b><span>less handle time on repeat tickets (vs no memory)</span></div>
 <div class="kpi"><b>{cut_steps:.0f}%</b><span>fewer steps on repeat tickets</span></div>
